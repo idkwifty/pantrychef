@@ -1,3 +1,6 @@
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
+
 const GATEWAY_KEY = process.env.AI_GATEWAY_API_KEY;
 const OPENAI_KEY = process.env.OPENAI_API_KEY;
 const MODEL = GATEWAY_KEY ? "openai/gpt-4o-mini" : "gpt-4o-mini";
@@ -11,6 +14,19 @@ const ALLOWED_ORIGINS = [
   "http://localhost:19006",
 ];
 
+const MAX_BODY_BYTES = 4_000_000;
+const MAX_IMAGE_BASE64_CHARS = 3_500_000;
+
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.STORAGE_URL;
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.STORAGE_TOKEN;
+const rateLimit = redisUrl && redisToken
+  ? new Ratelimit({
+      redis: new Redis({ url: redisUrl, token: redisToken }),
+      limiter: Ratelimit.slidingWindow(30, "1 h"),
+      prefix: "pantrychef:api",
+    })
+  : null;
+
 const LANGS: Record<string, string> = {
   en: "English",
   uk: "Ukrainian",
@@ -20,13 +36,38 @@ const LANGS: Record<string, string> = {
 };
 
 
-const hits = new Map<string, number[]>();
-function limited(ip: string) {
-  const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < 3_600_000);
-  list.push(now);
-  hits.set(ip, list);
-  return list.length > 30;
+function clientIp(req: any): string {
+  const forwarded = req.headers["x-forwarded-for"];
+  if (typeof forwarded === "string") return forwarded.split(",")[0].trim().slice(0, 100) || "unknown";
+  return "unknown";
+}
+
+async function overLimit(ip: string): Promise<boolean> {
+  if (!rateLimit) throw new Error("rate_limit_unconfigured");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const identifier = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const { success } = await rateLimit.limit(identifier);
+  return !success;
+}
+
+function isRecord(value: unknown): value is Record<string, any> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function validStringArray(value: unknown, maxItems: number, maxLen: number): boolean {
+  return Array.isArray(value) && value.length <= maxItems && value.every(
+    (item) => typeof item === "string" && item.length <= maxLen
+  );
+}
+
+function validPrefs(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!isRecord(value)) return false;
+  return (value.allergies === undefined || validStringArray(value.allergies, 20, 40))
+    && (value.disliked === undefined || validStringArray(value.disliked, 30, 60))
+    && (value.cuisines === undefined || validStringArray(value.cuisines, 10, 40))
+    && (value.diet === undefined || (typeof value.diet === "string" && value.diet.length <= 20))
+    && (value.spice === undefined || (typeof value.spice === "string" && value.spice.length <= 10));
 }
 
 function strs(value: unknown, maxItems: number, maxLen: number): string[] {
@@ -89,15 +130,27 @@ export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   if (!API_KEY) return res.status(500).json({ error: "Add AI_GATEWAY_API_KEY or OPENAI_API_KEY in Vercel Environment Variables" });
 
-  const ip = String(req.headers["x-forwarded-for"] ?? "unknown").split(",")[0].trim();
-  if (limited(ip)) return res.status(429).json({ error: "Too many requests" });
+  const contentLength = Number(req.headers["content-length"]);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return res.status(413).json({ error: "Request too large" });
+  }
+
+  try {
+    if (await overLimit(clientIp(req))) return res.status(429).json({ error: "Too many requests" });
+  } catch (error) {
+    console.error("Rate limit unavailable", error instanceof Error ? error.message : "unknown");
+    return res.status(503).json({ error: "Service temporarily unavailable" });
+  }
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body ?? {};
+    if (!isRecord(body) || new TextEncoder().encode(JSON.stringify(body)).length > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: "Request too large" });
+    }
 
     if (body.kind === "detect") {
       const image = typeof body.image === "string" ? body.image : "";
-      if (!image || image.length > 3_500_000) {
+      if (!image || image.length > MAX_IMAGE_BASE64_CHARS || image.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) {
         return res.status(400).json({ error: "Invalid image" });
       }
       const data = await callOpenAI(
@@ -124,7 +177,10 @@ export default async function handler(req: any, res: any) {
     }
 
     if (body.kind === "plan") {
-      const days = Math.min(Math.max(parseInt(body.days, 10) || 1, 1), 7);
+      const days = body.days === undefined ? 1 : body.days;
+      if (!Number.isInteger(days) || days < 1 || days > 7 || !validStringArray(body.pantry, 60, 60) || !validPrefs(body.prefs)) {
+        return res.status(400).json({ error: "Invalid request" });
+      }
       const language = LANGS[body.lang] ?? "English";
       const prefs = body.prefs ?? {};
       const data = await callOpenAI(
@@ -163,6 +219,9 @@ export default async function handler(req: any, res: any) {
     }
 
     if (body.kind === "recipes") {
+      if (!validStringArray(body.pantry, 60, 60) || !validPrefs(body.prefs)) {
+        return res.status(400).json({ error: "Invalid request" });
+      }
       const language = LANGS[body.lang] ?? "English";
       const prefs = body.prefs ?? {};
       const data = await callOpenAI(
