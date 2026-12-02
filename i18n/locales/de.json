@@ -101,6 +101,36 @@
     "profile": "Dein Profil",
     "profileSummary": "Ernährung: {{diet}}. Allergien: {{allergies}}. Schärfe: {{spice}}.",
     "none": "keine",
-    "retake": "Fragebogen erneut ausfüllen"
+    "retake": "Fragebogen erneut ausfüllen",
+    "privacy": "Datenschutz und Daten",
+    "deleteData": "Lokale Daten löschen",
+    "deleteTitle": "Lokale Daten löschen?",
+    "deleteMessage": "Vorrat, Profil, Diensteinstellungen und Sprache werden von diesem Gerät entfernt. Bereits an Dienstanbieter übermittelte Daten werden dadurch nicht gelöscht.",
+    "deleteConfirm": "Daten löschen",
+    "deleteCancel": "Abbrechen",
+    "deleteDone": "Lokale App-Daten wurden gelöscht.",
+    "deleteError": "Lokale Daten konnten nicht gelöscht werden. Bitte versuche es erneut."
+  },
+  "privacy": {
+    "title": "Datenschutz und Daten",
+    "updated": "Zuletzt aktualisiert: 2. Dezember 2026",
+    "overviewTitle": "Überblick",
+    "overview": "PantryChef funktioniert ohne Konto. Wir verwenden die hier beschriebenen Informationen, um die Funktionen bereitzustellen, die du nutzt.",
+    "localTitle": "Auf deinem Gerät gespeicherte Daten",
+    "local": "Vorratszutaten, Ernährungseinstellungen (einschließlich Allergien), bevorzugte Küchen und Schärfe, Diensteinstellungen, eingegebene API-Schlüssel und die gewählte Sprache werden im lokalen App-Speicher dieses Geräts gespeichert. Sie werden nicht mit einem PantryChef-Konto synchronisiert. Generierte Ergebnisse bleiben im Arbeitsspeicher und werden nicht dauerhaft gespeichert. Mit „Lokale Daten löschen“ in den Einstellungen kannst du die gespeicherten App-Daten entfernen.",
+    "aiTitle": "Wann Daten gesendet werden",
+    "ai": "Wenn du Rezepte oder einen Speiseplan anforderst, sendet die App Zutaten, Sprache und relevante Ernährungseinstellungen einschließlich Allergien an unsere API. Wenn du „Zutaten erkennen“ auswählst, wird das ausgewählte Foto zur Erkennung gesendet. Vor dem Start der Erkennung wird kein Foto gesendet.",
+    "sharingTitle": "Dienstanbieter",
+    "sharing": "Unsere API wird auf Vercel betrieben und leitet KI-Anfragen je nach Serverkonfiguration direkt an OpenAI oder über Vercel AI Gateway weiter. Vercel verarbeitet die IP-Adresse der Anfrage und technische Metadaten für Hosting und Sicherheit. Upstash Redis erhält einen Einweg-Hash der IP-Adresse zur Begrenzung der Anfragen; Fotos, Zutaten und Einstellungen werden nicht dorthin übertragen. Wir verkaufen keine personenbezogenen Daten und verwenden keine Werbe-Tracker.",
+    "retentionTitle": "Speicherung und Löschung",
+    "retention": "PantryChef speichert keine Prompts oder Fotos in einer eigenen Anwendungsdatenbank. Bei direkten OpenAI-API-Anfragen können Missbrauchsüberwachungsprotokolle Eingaben und Ausgaben enthalten und standardmäßig bis zu 30 Tage gespeichert werden. Vercel AI Gateway löscht Prompt- und Antwortinhalte nach Abschluss der Anfrage, speichert aber Metadaten; die Aufbewahrungsregeln des Modellanbieters gelten weiterhin. Vercel speichert Laufzeitprotokolle gemäß dem Projektplan. Upstash-Ratenlimit-Zähler laufen nach dem jeweiligen Zeitfenster ab. Das Löschen in der App löscht keine Kopien bei diesen Anbietern.",
+    "securityTitle": "Speicherung und Sicherheit",
+    "security": "Auf dem Gerät gespeicherte Daten liegen im App-Speicher des Betriebssystems und werden von PantryChef selbst nicht verschlüsselt. Schütze dein Gerät mit einer Bildschirmsperre. KI-Rezepte können Fehler enthalten und garantieren bei Allergien keine Lebensmittelsicherheit; prüfe stets Etiketten und Zutaten.",
+    "rightsTitle": "Deine Wahl und Kontakt",
+    "rights": "Unter Einstellungen kannst du das gespeicherte Profil, den Vorrat, Diensteinstellungen und die Sprache von diesem Gerät löschen. Bei Fragen zum Datenschutz oder zur Verarbeitung durch PantryChef kontaktiere:",
+    "providersTitle": "Datenschutzhinweise der Anbieter",
+    "openaiLink": "OpenAI API: Datenkontrollen",
+    "vercelLink": "Datenschutzhinweis von Vercel",
+    "upstashLink": "Datenschutzrichtlinie von Upstash"
   }
 }

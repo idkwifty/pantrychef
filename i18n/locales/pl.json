@@ -101,6 +101,36 @@
     "profile": "Twój profil",
     "profileSummary": "Dieta: {{diet}}. Alergie: {{allergies}}. Ostrość: {{spice}}.",
     "none": "brak",
-    "retake": "Wypełnij ankietę ponownie"
+    "retake": "Wypełnij ankietę ponownie",
+    "privacy": "Prywatność i dane",
+    "deleteData": "Usuń dane lokalne",
+    "deleteTitle": "Usunąć dane lokalne?",
+    "deleteMessage": "Z tego urządzenia zostaną usunięte spiżarnia, profil, ustawienia usług i język. Nie usunie to danych już przekazanych dostawcom usług.",
+    "deleteConfirm": "Usuń dane",
+    "deleteCancel": "Anuluj",
+    "deleteDone": "Lokalne dane aplikacji zostały usunięte.",
+    "deleteError": "Nie udało się usunąć danych lokalnych. Spróbuj ponownie."
+  },
+  "privacy": {
+    "title": "Prywatność i dane",
+    "updated": "Ostatnia aktualizacja: 2 grudnia 2026 r.",
+    "overviewTitle": "Informacje ogólne",
+    "overview": "PantryChef działa bez konta. Wykorzystujemy opisane tutaj informacje, aby udostępniać funkcje, z których zdecydujesz się korzystać.",
+    "localTitle": "Dane na urządzeniu",
+    "local": "Produkty w spiżarni, preferencje żywieniowe (w tym alergie), ulubione kuchnie, poziom ostrości, ustawienia usług, wprowadzone klucze API i wybrany język są przechowywane w lokalnej pamięci aplikacji na tym urządzeniu. Nie są synchronizowane z kontem PantryChef. Wygenerowane wyniki są przechowywane tylko w pamięci i nie są zapisywane trwale. Użyj opcji „Usuń dane lokalne” w Ustawieniach, aby usunąć zapisane dane aplikacji.",
+    "aiTitle": "Kiedy wysyłamy dane",
+    "ai": "Gdy prosisz o przepisy lub plan posiłków, aplikacja wysyła do naszego API produkty, wybrany język i potrzebne preferencje żywieniowe, w tym alergie. Po wybraniu opcji rozpoznawania produktów zdjęcie jest wysyłane do analizy. Zdjęcie nie jest wysyłane przed rozpoczęciem rozpoznawania.",
+    "sharingTitle": "Dostawcy usług",
+    "sharing": "Nasze API działa w Vercel i przekazuje żądania AI do OpenAI bezpośrednio lub przez Vercel AI Gateway, zależnie od konfiguracji serwera. Vercel przetwarza adres IP żądania i metadane techniczne w celu hostowania i zabezpieczania usługi. Upstash Redis otrzymuje jednokierunkowy skrót adresu IP do ograniczania liczby żądań; zdjęcia, produkty i preferencje nie są tam wysyłane. Nie sprzedajemy danych osobowych ani nie używamy trackerów reklamowych.",
+    "retentionTitle": "Przechowywanie i usuwanie",
+    "retention": "PantryChef nie zapisuje żądań ani zdjęć we własnej bazie danych aplikacji. Przy bezpośrednich żądaniach do OpenAI API logi monitorowania nadużyć mogą zawierać dane wejściowe i odpowiedzi oraz być przechowywane domyślnie do 30 dni. Vercel AI Gateway usuwa treść żądania i odpowiedzi po zakończeniu żądania, ale zapisuje metadane; nadal obowiązują zasady przechowywania dostawcy modelu. Vercel przechowuje logi zgodnie z planem projektu. Liczniki limitów Upstash wygasają po zakończeniu okna limitu. Usunięcie danych w aplikacji nie usuwa kopii u tych dostawców.",
+    "securityTitle": "Przechowywanie i bezpieczeństwo",
+    "security": "Dane zapisane na urządzeniu znajdują się w pamięci aplikacji systemu operacyjnego i nie są szyfrowane przez sam PantryChef. Zabezpiecz urządzenie blokadą ekranu. Przepisy AI mogą zawierać błędy i nie gwarantują bezpieczeństwa przy alergii; zawsze sprawdzaj etykiety i skład produktów.",
+    "rightsTitle": "Twoje wybory i kontakt",
+    "rights": "W Ustawieniach możesz usunąć z tego urządzenia zapisany profil, spiżarnię, ustawienia usług i język. W sprawach prywatności lub przetwarzania danych przez PantryChef skontaktuj się:",
+    "providersTitle": "Informacje o prywatności dostawców",
+    "openaiLink": "Kontrola danych OpenAI API",
+    "vercelLink": "Informacja o prywatności Vercel",
+    "upstashLink": "Polityka prywatności Upstash"
   }
 }

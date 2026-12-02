@@ -25,6 +25,8 @@ npx expo start
 
 Для production API также необходим Upstash Redis: создайте базу Redis через интеграцию Vercel или в консоли Upstash и подключите её к Vercel-проекту. API принимает `UPSTASH_REDIS_REST_URL` и `UPSTASH_REDIS_REST_TOKEN`, а также имена `KV_REST_API_URL` / `KV_REST_API_TOKEN` или `STORAGE_URL` / `STORAGE_TOKEN`, которые задаёт интеграция Vercel в зависимости от выбранного префикса. Нужен именно write token; read-only token не подходит. Без URL и write token API намеренно отвечает `503`, чтобы не работать без общего rate limit. Сейчас настроено не более 30 запросов в час на IP; идентификатор IP хешируется перед сохранением счётчика. API отклоняет слишком большие запросы и проверяет формат и размеры входных данных. После подключения базы пересоберите и задеплойте приложение.
 
+Публичная политика приватности для App Store Connect: https://pantrychef-chi-seven.vercel.app/privacy
+
 Проверить доступность серверной функции можно, открыв `https://<домен-приложения>/api/openai`: ответ должен быть JSON `{"ok":true,"service":"pantrychef-api"}`. Если приложение и API размещены на разных доменах, задайте `EXPO_PUBLIC_API_URL` как полный адрес API до сборки приложения.
 
 ## Сканирование фото

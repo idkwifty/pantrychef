@@ -51,4 +51,9 @@ export async function hasChosenLanguage() {
   const saved = await AsyncStorage.getItem(STORAGE_KEY);
   return saved !== null;
 }
+
+export async function clearSavedLanguage() {
+  await AsyncStorage.removeItem(STORAGE_KEY);
+  await i18n.changeLanguage(getDeviceLanguage());
+}
 export default i18n;

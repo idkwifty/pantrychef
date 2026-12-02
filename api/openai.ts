@@ -94,7 +94,8 @@ async function callOpenAI(messages: unknown[], maxTokens: number) {
     }),
   });
   if (!res.ok) {
-    console.error("OpenAI error", res.status, (await res.text()).slice(0, 300));
+    // Do not write provider response bodies to logs; they may echo user content.
+    console.error("AI provider error", res.status);
     throw new Error("upstream");
   }
   const json = await res.json();

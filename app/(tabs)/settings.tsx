@@ -1,15 +1,36 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { GhostButton, Screen, Title } from "../../src/components";
 import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
-import { LANGUAGES, setLanguage } from "../../i18n";
+import { clearSavedLanguage, LANGUAGES, setLanguage } from "../../i18n";
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const resetOnboarding = useAppStore((s) => s.resetOnboarding);
+  const clearLocalData = useAppStore((s) => s.clearLocalData);
   const preferences = useAppStore((s) => s.preferences);
+
+  function confirmDeleteData() {
+    Alert.alert(t("settings.deleteTitle"), t("settings.deleteMessage"), [
+      { text: t("settings.deleteCancel"), style: "cancel" },
+      {
+        text: t("settings.deleteConfirm"),
+        style: "destructive",
+        onPress: async () => {
+          try {
+            clearLocalData();
+            await useAppStore.persist.clearStorage();
+            await clearSavedLanguage();
+            router.replace("/onboarding");
+          } catch {
+            Alert.alert(t("settings.deleteError"));
+          }
+        },
+      },
+    ]);
+  }
 
   return (
     <Screen>
@@ -45,6 +66,16 @@ export default function SettingsScreen() {
             router.replace("/onboarding");
           }}
         />
+        <Text style={styles.section}>{t("settings.privacy")}</Text>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => router.push("../privacy")}
+          style={styles.actionRow}
+        >
+          <Text style={styles.actionText}>{t("privacy.title")}</Text>
+          <Text style={styles.chevron}>›</Text>
+        </Pressable>
+        <GhostButton label={t("settings.deleteData")} onPress={confirmDeleteData} />
       </ScrollView>
     </Screen>
   );
@@ -73,6 +104,19 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   langRowActive: { borderColor: colors.forest, borderWidth: 2 },
+  actionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: colors.cream,
+    borderRadius: radius.md,
+    padding: 14,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: colors.line,
+  },
+  actionText: { color: colors.forest, fontWeight: "700" },
+  chevron: { color: colors.muted, fontSize: 22 },
   rowTitle: { fontWeight: "800", color: colors.ink },
   rowHint: { color: colors.muted, marginTop: 2 },
   section: { marginTop: 22, marginBottom: 8, fontSize: 18, fontWeight: "800", color: colors.ink },

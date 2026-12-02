@@ -21,6 +21,7 @@ type AppState = {
   setProviders: (patch: Partial<ProviderFlags>) => void;
   setResults: (recipes: ScoredRecipe[], errors: string[]) => void;
   resetOnboarding: () => void;
+  clearLocalData: () => void;
 };
 
 function uid() {
@@ -57,6 +58,14 @@ export const useAppStore = create<AppState>()(
       setProviders: (patch) => set({ providers: { ...get().providers, ...patch } }),
       setResults: (recipes, errors) => set({ lastResults: recipes, lastErrors: errors }),
       resetOnboarding: () => set({ preferences: defaultPreferences() }),
+      clearLocalData: () => set({
+        preferences: defaultPreferences(),
+        pantry: [],
+        apiKeys: defaultApiKeys(),
+        providers: defaultProviderFlags(),
+        lastResults: [],
+        lastErrors: [],
+      }),
     }),
     {
       name: "pantrychef-store",
