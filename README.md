@@ -2,7 +2,7 @@
 
 ## Запуск
 
-Нужны **Node.js 22+** и телефон с Expo Go (SDK 57).
+Нужны **Node.js 22.13+** и телефон с Expo Go (SDK 58).
 
 ```bash
 cd pantrychef
