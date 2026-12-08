@@ -22,7 +22,7 @@ npx expo start
 
 ## Вход и регистрация
 
-Создайте проект в Supabase, откройте **Project Settings → API** и скопируйте Project URL и publishable key (или legacy anon key). Создайте локальный `.env` на основе `.env.example` и укажите значения в `EXPO_PUBLIC_SUPABASE_URL` и `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Затем перезапустите Expo с очисткой кеша: `npx expo start -c`. Публичный ключ предназначен для приложения; никогда не добавляйте `service_role` key в приложение.
+Создайте проект в Supabase и скопируйте Project URL и publishable key. В окне **Connect to your project** можно выбрать Framework → Expo, если он доступен; значения также есть в **Project Settings → API**. Создайте локальный `.env` в корне этого репозитория (рядом с `package.json`) по образцу `.env.example` и укажите значения в `EXPO_PUBLIC_SUPABASE_URL` и `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Названия `NEXT_PUBLIC_...` из примера Next.js не подходят для Expo — используйте именно `EXPO_PUBLIC_...`. Затем перезапустите Expo с очисткой кеша: `npx expo start -c`. Публичный ключ предназначен для приложения; никогда не добавляйте `service_role` key в приложение. Старый ключ `EXPO_PUBLIC_SUPABASE_ANON_KEY` тоже поддерживается.
 
 В Supabase включите **Authentication → Providers → Email**. По умолчанию Supabase может требовать подтверждение почты: после регистрации откройте письмо, подтвердите адрес и войдите в приложение. Для веб-деплоя задайте те же две `EXPO_PUBLIC_` переменные в настройках Vercel и пересоберите приложение. Сессия сохраняется на устройстве; данные PantryChef пока остаются локальными и не синхронизируются между пользователями или устройствами.
 
