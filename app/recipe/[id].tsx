@@ -1,17 +1,22 @@
 import { useMemo } from "react";
-import { useLocalSearchParams } from "expo-router";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Redirect, useLocalSearchParams } from "expo-router";
+import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Screen } from "../../src/components";
 import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
+import { useAuth } from "../../src/auth/AuthProvider";
 
 export default function RecipeScreen() {
+  const { session, ready } = useAuth();
   const { id } = useLocalSearchParams<{ id: string }>();
   const lastResults = useAppStore((s) => s.lastResults);
   const recipe = useMemo(
     () => lastResults.find((item) => item.id === decodeURIComponent(id ?? "")),
     [id, lastResults]
   );
+
+  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.forest} /></View>;
+  if (!session) return <Redirect href="/auth" />;
 
   if (!recipe) {
     return (

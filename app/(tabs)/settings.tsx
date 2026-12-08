@@ -5,12 +5,22 @@ import { GhostButton, Screen, Title } from "../../src/components";
 import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
 import { clearSavedLanguage, LANGUAGES, setLanguage } from "../../i18n";
+import { supabase } from "../../src/auth/supabase";
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const resetOnboarding = useAppStore((s) => s.resetOnboarding);
   const clearLocalData = useAppStore((s) => s.clearLocalData);
   const preferences = useAppStore((s) => s.preferences);
+
+  async function signOut() {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      Alert.alert(t("auth.signOutError"), error.message);
+      return;
+    }
+    router.replace("/auth");
+  }
 
   function confirmDeleteData() {
     Alert.alert(t("settings.deleteTitle"), t("settings.deleteMessage"), [
@@ -36,6 +46,8 @@ export default function SettingsScreen() {
     <Screen>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 48 }}>
         <Title>{t("settings.language")}</Title>
+        <Text style={styles.section}>{t("auth.account")}</Text>
+        <GhostButton label={t("auth.signOut")} onPress={signOut} />
         <View style={{ height: space.md }} />
         {LANGUAGES.map((lang) => {
           const active = i18n.language === lang.code;

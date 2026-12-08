@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { router } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { Chip, Field, PrimaryButton, Title } from "../src/components";
@@ -15,16 +15,22 @@ import type { Preferences } from "../src/types";
 import { useAppStore } from "../src/store/useAppStore";
 import { colors, radius, space } from "../src/theme";
 import { useResponsive } from "../src/lib/responsive";
+import { Redirect } from "expo-router";
+import { useAuth } from "../src/auth/AuthProvider";
 
 const STEPS = ["hello", "allergies", "diet", "cuisines", "spice", "dislikes"] as const;
 
 export default function Onboarding() {
+  const { session, ready } = useAuth();
   const { t } = useTranslation();
   const { maxContent } = useResponsive();
   const completeOnboarding = useAppStore((s) => s.completeOnboarding);
   const [step, setStep] = useState(0);
   const [prefs, setPrefs] = useState<Preferences>(defaultPreferences());
   const [dislikeDraft, setDislikeDraft] = useState("");
+
+  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.forest} /></View>;
+  if (!session) return <Redirect href="/auth" />;
 
   const progress = useMemo(() => (step + 1) / STEPS.length, [step]);
 

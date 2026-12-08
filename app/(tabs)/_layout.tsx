@@ -1,7 +1,9 @@
 import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
+import { Redirect } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { colors } from "../../src/theme";
+import { useAuth } from "../../src/auth/AuthProvider";
 
 function TabIcon({ emoji }: { emoji: string }) {
   return <Text style={{ fontSize: 18 }}>{emoji}</Text>;
@@ -9,6 +11,10 @@ function TabIcon({ emoji }: { emoji: string }) {
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const { session, ready } = useAuth();
+
+  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.forest} /></View>;
+  if (!session) return <Redirect href="/auth" />;
 
   return (
     <Tabs

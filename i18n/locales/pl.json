@@ -1,4 +1,23 @@
 {
+  "auth": {
+    "subtitle": "Zaloguj się, aby kontynuować",
+    "email": "E-mail",
+    "password": "Hasło",
+    "login": "Zaloguj się",
+    "signup": "Utwórz konto",
+    "needAccount": "Nie masz konta? Zarejestruj się",
+    "haveAccount": "Masz już konto? Zaloguj się",
+    "required": "Wpisz adres e-mail i hasło.",
+    "passwordLength": "Hasło musi mieć co najmniej 8 znaków.",
+    "notConfigured": "Logowanie nie zostało jeszcze skonfigurowane.",
+    "setupHint": "Dodaj URL i klucz publiczny Supabase do pliku .env, aby włączyć logowanie.",
+    "checkEmail": "Konto utworzone. Sprawdź pocztę i potwierdź adres przed zalogowaniem.",
+    "noSession": "Nie udało się dokończyć logowania. Spróbuj ponownie.",
+    "genericError": "Żądanie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.",
+    "account": "Konto",
+    "signOut": "Wyloguj się",
+    "signOutError": "Nie udało się wylogować"
+  },
   "chooseLanguage": {
   "title": "Wybierz język",
   "subtitle": "Możesz go zmienić później w ustawieniach.",
