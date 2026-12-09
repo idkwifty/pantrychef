@@ -29,7 +29,7 @@ export default function Gate() {
   if (!authReady || !hydrated || !langChecked) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}>
-        <ActivityIndicator color={colors.forest} />
+        <ActivityIndicator color={colors.olive} />
       </View>
     );
   }

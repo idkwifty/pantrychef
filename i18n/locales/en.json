@@ -152,5 +152,8 @@
     "openaiLink": "OpenAI API data controls",
     "vercelLink": "Vercel privacy notice",
     "upstashLink": "Upstash privacy policy"
-  }
+  },
+  "recipe": {"headerTitle": "Recipe", "notFound": "Recipe not found. Go back to the list and refresh suggestions.", "minutes": "{{n}} min", "have": "You have: {{list}}", "missing": "Missing: {{list}}", "ingredients": "Ingredients", "howTo": "How to cook", "source": "Source: {{url}}"},
+  "scan": {"title": "Fridge photo", "subtitle": "Take a photo of your fridge or pick one from your gallery. OpenAI will recognize the products, and you can add them to your fridge.", "takePhoto": "Take a photo", "pickFromGallery": "Choose from gallery", "recognize": "Recognize products", "recognizing": "Recognizing...", "addAll": "Add all to fridge", "noPermission": "No access to the camera or gallery.", "nothingFound": "Nothing was recognized in the photo. Add products manually.", "failed": "Couldn't process the photo"},
+  "privacyHeader": "Privacy & data"
 }

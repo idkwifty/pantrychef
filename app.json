@@ -9,19 +9,19 @@
     "newArchEnabled": true,
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#1F3D2B"
+      "backgroundColor": "#F5EEE4"
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.pantrychef",
       "infoPlist": {
-        "NSCameraUsageDescription": "Нужна камера, чтобы сфотографировать холодильник и распознать продукты.",
-        "NSPhotoLibraryUsageDescription": "Нужен доступ к фото, чтобы выбрать снимок холодильника."
+        "NSCameraUsageDescription": "PantryChef uses the camera to photograph your fridge and recognize the products in it.",
+        "NSPhotoLibraryUsageDescription": "PantryChef needs access to your photos so you can choose a picture of your fridge."
       }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#1F3D2B"
+        "backgroundColor": "#F5EEE4"
       },
       "package": "app.pantrychef",
       "permissions": [
@@ -38,8 +38,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Нужен доступ к фото, чтобы выбрать снимок холодильника.",
-          "cameraPermission": "Нужна камера, чтобы сфотографировать холодильник."
+          "photosPermission": "PantryChef needs access to your photos so you can choose a picture of your fridge.",
+          "cameraPermission": "PantryChef uses the camera to photograph your fridge and recognize the products in it."
         }
       ],
       "expo-localization"

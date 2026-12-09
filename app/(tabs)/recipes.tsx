@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
   Image,
   Pressable,
   ScrollView,
@@ -10,7 +9,7 @@ import {
   View,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { PrimaryButton, Screen, Subtitle, Title } from "../../src/components";
+import { ActionButton, Screen, Subtitle, Title } from "../../src/components";
 import { scoreRecipes } from "../../src/providers";
 import { generateRecipes } from "../../src/lib/openai";
 import { useAppStore } from "../../src/store/useAppStore";
@@ -40,14 +39,16 @@ export default function RecipesScreen() {
   }
 
   return (
-    <Screen>
+    <Screen safeTop>
       <Title>{t("recipes.title")}</Title>
       <Subtitle>{t("recipes.subtitle")}</Subtitle>
       <View style={{ height: space.md }} />
-      <PrimaryButton
-        label={loading ? t("recipes.searching") : t("recipes.refresh")}
+      <ActionButton
+        label={t("recipes.refresh")}
+        loadingLabel={t("recipes.searching")}
+        loading={loading}
         onPress={runSearch}
-        disabled={loading || pantry.length === 0}
+        disabled={pantry.length === 0}
       />
       {pantry.length === 0 && <Text style={styles.warn}>{t("recipes.addFirst")}</Text>}
       {lastErrors.map((err) => (
@@ -55,7 +56,6 @@ export default function RecipesScreen() {
           {err}
         </Text>
       ))}
-      {loading && <ActivityIndicator style={{ marginTop: 16 }} color={colors.forest} />}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 48 }}>
         {lastResults.map((recipe) => (
           <Pressable

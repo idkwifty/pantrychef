@@ -17,7 +17,7 @@ export default function AuthScreen() {
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
 
-  if (!ready) return <View style={styles.center}><ActivityIndicator color={colors.forest} /></View>;
+  if (!ready) return <View style={styles.center}><ActivityIndicator color={colors.olive} /></View>;
   if (session) return <Redirect href="/" />;
 
   async function submit() {
@@ -125,11 +125,11 @@ const styles = StyleSheet.create({
   subtitle: { color: colors.muted, marginTop: space.sm, textAlign: "center" },
   label: { color: colors.ink, fontWeight: "700", marginBottom: 6, marginTop: space.md },
   input: { backgroundColor: colors.cream, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16, color: colors.ink },
-  button: { backgroundColor: colors.forest, borderRadius: radius.md, paddingVertical: 15, alignItems: "center", marginTop: space.lg },
+  button: { backgroundColor: colors.olive, borderRadius: radius.md, paddingVertical: 15, alignItems: "center", marginTop: space.lg },
   buttonText: { color: colors.white, fontWeight: "700", fontSize: 16 },
   disabled: { opacity: 0.55 },
   switch: { paddingVertical: space.md, alignItems: "center" },
-  switchText: { color: colors.forestSoft, fontWeight: "700" },
+  switchText: { color: colors.olive, fontWeight: "700" },
   error: { color: colors.danger, marginTop: space.md, lineHeight: 20 },
-  success: { color: colors.forestSoft, marginTop: space.md, lineHeight: 20 },
+  success: { color: colors.olive, marginTop: space.md, lineHeight: 20 },
 });

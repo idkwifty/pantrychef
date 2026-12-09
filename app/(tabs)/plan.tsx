@@ -34,7 +34,7 @@ export default function PlanScreen() {
   }
 
   return (
-    <Screen>
+    <Screen safeTop>
       <Title>{t("plan.title")}</Title>
       <Subtitle>{t("plan.subtitle")}</Subtitle>
       <View style={{ height: space.md }} />
@@ -52,7 +52,7 @@ export default function PlanScreen() {
 
       {pantry.length === 0 && <Text style={styles.hint}>{t("plan.emptyPantryHint")}</Text>}
       {!!error && <Text style={styles.warn}>{error}</Text>}
-      {loading && <ActivityIndicator style={{ marginTop: 16 }} color={colors.forest} />}
+      {loading && <ActivityIndicator style={{ marginTop: 16 }} color={colors.olive} />}
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 48 }}>
         {plan?.days.map((day, i) => (

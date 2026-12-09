@@ -29,7 +29,7 @@ export default function Onboarding() {
   const [prefs, setPrefs] = useState<Preferences>(defaultPreferences());
   const [dislikeDraft, setDislikeDraft] = useState("");
 
-  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.forest} /></View>;
+  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.olive} /></View>;
   if (!session) return <Redirect href="/auth" />;
 
   const progress = useMemo(() => (step + 1) / STEPS.length, [step]);
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     overflow: "hidden",
   },
-  progressFill: { height: "100%", backgroundColor: colors.leaf },
+  progressFill: { height: "100%", backgroundColor: colors.olive },
   stepLabel: {
     marginTop: 10,
     marginHorizontal: space.lg,
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  choiceOn: { borderColor: colors.forest, backgroundColor: "#E7F0E8" },
+  choiceOn: { borderColor: colors.olive, backgroundColor: colors.sageLight },
   choiceTitle: { fontWeight: "700", color: colors.ink, fontSize: 16 },
   choiceHint: { color: colors.muted, marginTop: 4 },
   footer: {
@@ -218,5 +218,5 @@ const styles = StyleSheet.create({
     padding: space.lg,
     paddingTop: 8,
   },
-  back: { color: colors.forestSoft, fontWeight: "700", fontSize: 16 },
+  back: { color: colors.olive, fontWeight: "700", fontSize: 16 },
 });

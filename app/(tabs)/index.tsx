@@ -2,7 +2,7 @@ import { useState } from "react";
 import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Chip, Field, PrimaryButton, Screen, Subtitle, Title } from "../../src/components";
+import { Chip, Field, ActionButton, PrimaryButton, Screen, Subtitle, Title } from "../../src/components";
 import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
 
@@ -42,7 +42,7 @@ export default function PantryScreen() {
   }
 
   return (
-    <Screen>
+    <Screen safeTop>
       <Title>{t("products.title")}</Title>
       <Subtitle>{t("products.subtitle")}</Subtitle>
       <View style={{ height: space.md }} />
@@ -79,12 +79,15 @@ export default function PantryScreen() {
             />
           ))}
         </View>
-        {pantry.length > 0 && (
-          <View style={{ marginTop: 16 }}>
-            <PrimaryButton label={t("products.find")} onPress={() => router.push("/(tabs)/recipes")} />
-          </View>
-        )}
       </ScrollView>
+      {/* Главное действие экрана: всегда на месте, доступно, когда есть хотя бы один продукт */}
+      <View style={styles.cta}>
+        <ActionButton
+          label={t("products.find")}
+          onPress={() => router.push("/(tabs)/recipes")}
+          disabled={pantry.length === 0}
+        />
+      </View>
     </Screen>
   );
 }
@@ -95,6 +98,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", justifyContent: "space-between", marginVertical: 12 },
   count: { fontWeight: "700", color: colors.ink },
   clear: { color: colors.terracotta, fontWeight: "700" },
+  cta: { paddingTop: 8, paddingBottom: 12 },
   badge: {
     backgroundColor: colors.bgAlt,
     padding: 8,

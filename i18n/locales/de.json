@@ -151,5 +151,8 @@
     "openaiLink": "OpenAI API: Datenkontrollen",
     "vercelLink": "Datenschutzhinweis von Vercel",
     "upstashLink": "Datenschutzrichtlinie von Upstash"
-  }
+  },
+  "recipe": {"headerTitle": "Rezept", "notFound": "Rezept nicht gefunden. Geh zurück zur Liste und aktualisiere die Vorschläge.", "minutes": "{{n}} Min.", "have": "Vorhanden: {{list}}", "missing": "Fehlt: {{list}}", "ingredients": "Zutaten", "howTo": "Zubereitung", "source": "Quelle: {{url}}"},
+  "scan": {"title": "Kühlschrankfoto", "subtitle": "Fotografiere deinen Kühlschrank oder wähle ein Bild aus der Galerie. OpenAI erkennt die Produkte, und du kannst sie zum Kühlschrank hinzufügen.", "takePhoto": "Foto aufnehmen", "pickFromGallery": "Aus Galerie wählen", "recognize": "Produkte erkennen", "recognizing": "Wird erkannt...", "addAll": "Alles zum Kühlschrank hinzufügen", "noPermission": "Kein Zugriff auf Kamera oder Galerie.", "nothingFound": "Auf dem Foto wurde nichts erkannt. Füge Produkte manuell hinzu.", "failed": "Das Foto konnte nicht verarbeitet werden"},
+  "privacyHeader": "Datenschutz und Daten"
 }
