@@ -1,9 +1,11 @@
 import { Tabs } from "expo-router";
-import { ColorValue } from "react-native";
+import { ActivityIndicator, ColorValue, View } from "react-native";
+import { Redirect } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "../../src/components/atoms/Icon";
 import { FieldDock } from "../../src/components/organisms/FieldDock";
 import { colors } from "../../src/theme";
+import { useAuth } from "../../src/auth/AuthProvider";
 
 // Второй слой иконки: у выбранной вкладки — цвет столешницы (тёплая точка на шалфейном доке),
 // у остальных — светлый фарфор.
@@ -21,6 +23,10 @@ const tabIcon =
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const { session, ready } = useAuth();
+
+  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.olive} /></View>;
+  if (!session) return <Redirect href="/auth" />;
 
   return (
     <Tabs
