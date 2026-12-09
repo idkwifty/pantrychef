@@ -78,6 +78,7 @@ export async function generateRecipes(opts: {
       id: `ai:${Date.now()}-${index}`,
       provider: "ai" as const,
       title: String(row.title).slice(0, 120),
+      image: typeof row.image === "string" && row.image.startsWith("https://") ? row.image : undefined,
       cuisine: typeof row.cuisine === "string" ? row.cuisine.slice(0, 60) : undefined,
       instructions: typeof row.instructions === "string" ? row.instructions.slice(0, 4000) : undefined,
       minutes: Number.isFinite(row.minutes) ? Math.max(1, Math.round(row.minutes)) : undefined,

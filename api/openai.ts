@@ -78,6 +78,27 @@ function strs(value: unknown, maxItems: number, maxLen: number): string[] {
     .map((x: string) => x.slice(0, maxLen));
 }
 
+async function findMealImage(searchTerm: string): Promise<string | undefined> {
+  const query = searchTerm.trim().slice(0, 100);
+  if (!query) return undefined;
+
+  try {
+    const response = await fetch(
+      `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`,
+      { signal: AbortSignal.timeout(5000) }
+    );
+    if (!response.ok) return undefined;
+    const data = (await response.json()) as { meals?: Array<{ strMealThumb?: string }> | null };
+    const image = data.meals?.find(
+      (meal: any) => typeof meal.strMealThumb === "string" && meal.strMealThumb.startsWith("https://")
+    )?.strMealThumb;
+    return typeof image === "string" ? image : undefined;
+  } catch {
+    // Keep recipe generation available if TheMealDB is temporarily unavailable.
+    return undefined;
+  }
+}
+
 async function callOpenAI(messages: unknown[], maxTokens: number) {
   const res = await fetch(API_URL, {
     method: "POST",
@@ -234,7 +255,8 @@ export default async function handler(req: any, res: any) {
               "Create 8 distinct recipes tailored to the ingredients the user has. Prefer recipes that use several available ingredients, and use common pantry staples only when needed. " +
               "Never include allergens or disliked ingredients. Strictly respect the diet, cuisine preferences, and spice level. Do not claim a recipe is safe if unsure. " +
               "List every ingredient with a realistic quantity and write clear, numbered cooking steps. " +
-              'Reply only with JSON: {"recipes":[{"title":string,"cuisine":string,"minutes":number,"ingredients":string[],"instructions":string}]}.',
+              "For every recipe, include imageSearchTerm: a short, accurate English dish name that can be used to find a photo of that dish. " +
+              'Reply only with JSON: {"recipes":[{"title":string,"imageSearchTerm":string,"cuisine":string,"minutes":number,"ingredients":string[],"instructions":string}]}.',
           },
           {
             role: "user",
@@ -251,7 +273,17 @@ export default async function handler(req: any, res: any) {
         5000
       );
       const recipes = Array.isArray(data.recipes) ? data.recipes.slice(0, 8) : [];
-      return res.status(200).json({ recipes });
+      const recipesWithImages = await Promise.all(
+        recipes.map(async (recipe: any) => {
+          if (!isRecord(recipe)) return recipe;
+          const searchTerm = typeof recipe.imageSearchTerm === "string"
+            ? recipe.imageSearchTerm
+            : typeof recipe.title === "string" ? recipe.title : "";
+          const image = await findMealImage(searchTerm);
+          return image ? { ...recipe, image } : recipe;
+        })
+      );
+      return res.status(200).json({ recipes: recipesWithImages });
     }
 
     return res.status(400).json({ error: "Unknown request" });
