@@ -5,22 +5,12 @@ import { GhostButton, Screen, Title } from "../../src/components";
 import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
 import { clearSavedLanguage, LANGUAGES, setLanguage } from "../../i18n";
-import { supabase } from "../../src/auth/supabase";
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const resetOnboarding = useAppStore((s) => s.resetOnboarding);
   const clearLocalData = useAppStore((s) => s.clearLocalData);
   const preferences = useAppStore((s) => s.preferences);
-
-  async function signOut() {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      Alert.alert(t("auth.signOutError"), error.message);
-      return;
-    }
-    router.replace("/auth");
-  }
 
   function confirmDeleteData() {
     Alert.alert(t("settings.deleteTitle"), t("settings.deleteMessage"), [
@@ -43,11 +33,9 @@ export default function SettingsScreen() {
   }
 
   return (
-    <Screen>
+    <Screen safeTop>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 48 }}>
         <Title>{t("settings.language")}</Title>
-        <Text style={styles.section}>{t("auth.account")}</Text>
-        <GhostButton label={t("auth.signOut")} onPress={signOut} />
         <View style={{ height: space.md }} />
         {LANGUAGES.map((lang) => {
           const active = i18n.language === lang.code;
@@ -57,8 +45,8 @@ export default function SettingsScreen() {
               onPress={() => setLanguage(lang.code)}
               style={[styles.langRow, active && styles.langRowActive]}
             >
-              <Text style={[styles.rowTitle, active && { color: colors.forest }]}>{lang.label}</Text>
-              {active && <Text style={{ color: colors.forest, fontWeight: "800" }}>✓</Text>}
+              <Text style={[styles.rowTitle, active && { color: colors.olive }]}>{lang.label}</Text>
+              {active && <Text style={{ color: colors.olive, fontWeight: "800" }}>✓</Text>}
             </Pressable>
           );
         })}
@@ -115,7 +103,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  langRowActive: { borderColor: colors.forest, borderWidth: 2 },
+  langRowActive: { borderColor: colors.olive, borderWidth: 2 },
   actionRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -127,12 +115,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  actionText: { color: colors.forest, fontWeight: "700" },
+  actionText: { color: colors.olive, fontWeight: "700" },
   chevron: { color: colors.muted, fontSize: 22 },
   rowTitle: { fontWeight: "800", color: colors.ink },
   rowHint: { color: colors.muted, marginTop: 2 },
   section: { marginTop: 22, marginBottom: 8, fontSize: 18, fontWeight: "800", color: colors.ink },
-  link: { color: colors.forestSoft, fontWeight: "700", marginBottom: 8 },
+  link: { color: colors.olive, fontWeight: "700", marginBottom: 8 },
   body: { color: colors.muted, lineHeight: 20, marginBottom: 8 },
   fieldLabel: { color: colors.muted, marginBottom: 6, fontWeight: "600" },
   input: {

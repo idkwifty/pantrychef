@@ -1,17 +1,12 @@
-import { ActivityIndicator, View, Text, Pressable, StyleSheet } from "react-native";
-import { Redirect, router } from "expo-router";
+import { View, Text, Pressable, StyleSheet } from "react-native";
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { PrimaryButton, Screen, Subtitle, Title } from "../src/components";
 import { colors, radius, space } from "../src/theme";
 import { LANGUAGES, setLanguage } from "../i18n";
-import { useAuth } from "../src/auth/AuthProvider";
 
 export default function LanguageScreen() {
-  const { session, ready } = useAuth();
   const { t, i18n } = useTranslation();
-
-  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.forest} /></View>;
-  if (!session) return <Redirect href="/auth" />;
 
   async function next() {
     // зберігаємо вибір, навіть якщо користувач залишив мову, визначену автоматично
@@ -20,7 +15,7 @@ export default function LanguageScreen() {
   }
 
   return (
-    <Screen>
+    <Screen safeTop>
       <Title>{t("chooseLanguage.title")}</Title>
       <Subtitle>{t("chooseLanguage.subtitle")}</Subtitle>
       <View style={{ height: space.md }} />
@@ -32,8 +27,8 @@ export default function LanguageScreen() {
             onPress={() => setLanguage(lang.code)}
             style={[styles.row, active && styles.rowActive]}
           >
-            <Text style={[styles.label, active && { color: colors.forest }]}>{lang.label}</Text>
-            {active && <Text style={{ color: colors.forest, fontWeight: "800" }}>✓</Text>}
+            <Text style={[styles.label, active && { color: colors.olive }]}>{lang.label}</Text>
+            {active && <Text style={{ color: colors.olive, fontWeight: "800" }}>✓</Text>}
           </Pressable>
         );
       })}
@@ -55,6 +50,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  rowActive: { borderColor: colors.forest, borderWidth: 2 },
+  rowActive: { borderColor: colors.olive, borderWidth: 2 },
   label: { fontWeight: "800", color: colors.ink },
 });

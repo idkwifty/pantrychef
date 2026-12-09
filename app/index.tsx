@@ -4,10 +4,8 @@ import { ActivityIndicator, View } from "react-native";
 import { useAppStore } from "../src/store/useAppStore";
 import { colors } from "../src/theme";
 import { hasChosenLanguage } from "../i18n";
-import { useAuth } from "../src/auth/AuthProvider";
 
 export default function Gate() {
-  const { session, ready: authReady } = useAuth();
   const onboarded = useAppStore((s) => s.preferences.onboarded);
   const [hydrated, setHydrated] = useState(useAppStore.persist.hasHydrated());
   const [langChecked, setLangChecked] = useState(false);
@@ -26,15 +24,16 @@ export default function Gate() {
     });
   }, []);
 
-  if (!authReady || !hydrated || !langChecked) {
+  console.log("Gate:", { hydrated, langChecked, langChosen, onboarded });
+
+  if (!hydrated || !langChecked) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}>
-        <ActivityIndicator color={colors.forest} />
+        <ActivityIndicator color={colors.olive} />
       </View>
     );
   }
 
-  if (!session) return <Redirect href="/auth" />;
   if (!onboarded && !langChosen) return <Redirect href="/language" />;
   if (!onboarded) return <Redirect href="/onboarding" />;
   return <Redirect href="/(tabs)" />;

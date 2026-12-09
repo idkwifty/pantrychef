@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { router } from "expo-router";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { Chip, Field, PrimaryButton, Title } from "../src/components";
@@ -15,22 +15,16 @@ import type { Preferences } from "../src/types";
 import { useAppStore } from "../src/store/useAppStore";
 import { colors, radius, space } from "../src/theme";
 import { useResponsive } from "../src/lib/responsive";
-import { Redirect } from "expo-router";
-import { useAuth } from "../src/auth/AuthProvider";
 
 const STEPS = ["hello", "allergies", "diet", "cuisines", "spice", "dislikes"] as const;
 
 export default function Onboarding() {
-  const { session, ready } = useAuth();
   const { t } = useTranslation();
   const { maxContent } = useResponsive();
   const completeOnboarding = useAppStore((s) => s.completeOnboarding);
   const [step, setStep] = useState(0);
   const [prefs, setPrefs] = useState<Preferences>(defaultPreferences());
   const [dislikeDraft, setDislikeDraft] = useState("");
-
-  if (!ready) return <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg }}><ActivityIndicator color={colors.forest} /></View>;
-  if (!session) return <Redirect href="/auth" />;
 
   const progress = useMemo(() => (step + 1) / STEPS.length, [step]);
 
@@ -190,7 +184,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     overflow: "hidden",
   },
-  progressFill: { height: "100%", backgroundColor: colors.leaf },
+  progressFill: { height: "100%", backgroundColor: colors.olive },
   stepLabel: {
     marginTop: 10,
     marginHorizontal: space.lg,
@@ -209,7 +203,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  choiceOn: { borderColor: colors.forest, backgroundColor: "#E7F0E8" },
+  choiceOn: { borderColor: colors.olive, backgroundColor: colors.sageLight },
   choiceTitle: { fontWeight: "700", color: colors.ink, fontSize: 16 },
   choiceHint: { color: colors.muted, marginTop: 4 },
   footer: {
@@ -218,5 +212,5 @@ const styles = StyleSheet.create({
     padding: space.lg,
     paddingTop: 8,
   },
-  back: { color: colors.forestSoft, fontWeight: "700", fontSize: 16 },
+  back: { color: colors.olive, fontWeight: "700", fontSize: 16 },
 });

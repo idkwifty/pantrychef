@@ -1,6 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import * as Localization from 'expo-localization';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import en from './locales/en.json';
@@ -20,10 +19,9 @@ export const LANGUAGES = [
 const STORAGE_KEY = 'app-language';
 const supported = LANGUAGES.map((l) => l.code);
 
-function getDeviceLanguage() {
-  const code = Localization.getLocales()[0]?.languageCode ?? 'en';
-  return supported.includes(code) ? code : 'en';
-}
+// Стартовый язык приложения — английский. Другие языки выбираются вручную
+// (экран выбора языка и настройки). Язык устройства больше не подставляется.
+export const DEFAULT_LANGUAGE = 'en';
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -33,7 +31,7 @@ i18n.use(initReactI18next).init({
     pl: { translation: pl },
     de: { translation: de },
   },
-  lng: getDeviceLanguage(),
+  lng: DEFAULT_LANGUAGE,
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
   compatibilityJSON: 'v4',
@@ -54,6 +52,6 @@ export async function hasChosenLanguage() {
 
 export async function clearSavedLanguage() {
   await AsyncStorage.removeItem(STORAGE_KEY);
-  await i18n.changeLanguage(getDeviceLanguage());
+  await i18n.changeLanguage(DEFAULT_LANGUAGE);
 }
 export default i18n;

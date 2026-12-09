@@ -1,6 +1,11 @@
 export { Chip } from "./atoms/Chip";
 export { Field } from "./atoms/Field";
 export { GhostButton, PrimaryButton } from "./atoms/Buttons";
+export { Icon } from "./atoms/Icon";
+export type { IconName } from "./atoms/Icon";
+export { ActionButton } from "./atoms/ActionButton";
 export { Subtitle, Title } from "./atoms/Typography";
 export { Card } from "./molecules/Card";
+export { FeatureCard } from "./molecules/FeatureCard";
+export { FieldDock } from "./organisms/FieldDock";
 export { Screen } from "./templates/Screen";

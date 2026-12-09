@@ -10,9 +10,9 @@ export function GhostButton({ label, onPress }: { label: string; onPress: () => 
 }
 
 const styles = StyleSheet.create({
-  primary: { backgroundColor: colors.forest, borderRadius: radius.md, paddingVertical: 14, alignItems: "center" },
+  primary: { backgroundColor: colors.olive, borderRadius: radius.md, paddingVertical: 14, alignItems: "center" },
   primaryText: { color: colors.white, fontWeight: "700", fontSize: 16 },
   disabled: { opacity: 0.45 },
   ghost: { paddingVertical: 12, alignItems: "center" },
-  ghostText: { color: colors.forestSoft, fontWeight: "700" },
+  ghostText: { color: colors.olive, fontWeight: "700" },
 });

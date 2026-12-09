@@ -1,23 +1,4 @@
 {
-  "auth": {
-    "subtitle": "Sign in to continue",
-    "email": "Email",
-    "password": "Password",
-    "login": "Sign in",
-    "signup": "Create account",
-    "needAccount": "New here? Create an account",
-    "haveAccount": "Already have an account? Sign in",
-    "required": "Enter your email and password.",
-    "passwordLength": "Password must be at least 8 characters.",
-    "notConfigured": "Authentication has not been configured yet.",
-    "setupHint": "Add your Supabase URL and public key to .env to enable sign in.",
-    "checkEmail": "Account created. Check your email and confirm your address before signing in.",
-    "noSession": "Sign in did not complete. Please try again.",
-    "genericError": "The request failed. Check your connection and try again.",
-    "account": "Account",
-    "signOut": "Sign out",
-    "signOutError": "Could not sign out"
-  },
   "chooseLanguage": {
   "title": "Choose your language",
   "subtitle": "You can change it later in settings.",
@@ -152,5 +133,8 @@
     "openaiLink": "OpenAI API data controls",
     "vercelLink": "Vercel privacy notice",
     "upstashLink": "Upstash privacy policy"
-  }
+  },
+  "recipe": {"headerTitle": "Recipe", "notFound": "Recipe not found. Go back to the list and refresh suggestions.", "minutes": "{{n}} min", "have": "You have: {{list}}", "missing": "Missing: {{list}}", "ingredients": "Ingredients", "howTo": "How to cook", "source": "Source: {{url}}"},
+  "scan": {"title": "Fridge photo", "subtitle": "Take a photo of your fridge or pick one from your gallery. OpenAI will recognize the products, and you can add them to your fridge.", "takePhoto": "Take a photo", "pickFromGallery": "Choose from gallery", "recognize": "Recognize products", "recognizing": "Recognizing...", "addAll": "Add all to fridge", "noPermission": "No access to the camera or gallery.", "nothingFound": "Nothing was recognized in the photo. Add products manually.", "failed": "Couldn't process the photo"},
+  "privacyHeader": "Privacy & data"
 }

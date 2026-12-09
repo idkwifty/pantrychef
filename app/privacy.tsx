@@ -61,5 +61,5 @@ const styles = StyleSheet.create({
   heading: { color: colors.ink, fontSize: 17, fontWeight: "800", marginBottom: 6 },
   body: { color: colors.muted, lineHeight: 21 },
   emailLink: { alignSelf: "flex-start", marginTop: 8, paddingVertical: 6 },
-  email: { color: colors.forest, fontWeight: "700" },
+  email: { color: colors.olive, fontWeight: "700" },
 });

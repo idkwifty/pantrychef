@@ -1,23 +1,4 @@
 {
-  "auth": {
-    "subtitle": "Melde dich an, um fortzufahren",
-    "email": "E-Mail",
-    "password": "Passwort",
-    "login": "Anmelden",
-    "signup": "Konto erstellen",
-    "needAccount": "Noch kein Konto? Registrieren",
-    "haveAccount": "Schon ein Konto? Anmelden",
-    "required": "Bitte E-Mail und Passwort eingeben.",
-    "passwordLength": "Das Passwort muss mindestens 8 Zeichen lang sein.",
-    "notConfigured": "Die Anmeldung ist noch nicht eingerichtet.",
-    "setupHint": "Füge die Supabase-URL und den öffentlichen Schlüssel zur .env-Datei hinzu.",
-    "checkEmail": "Konto erstellt. Bitte bestätige deine E-Mail-Adresse, bevor du dich anmeldest.",
-    "noSession": "Die Anmeldung wurde nicht abgeschlossen. Bitte versuche es erneut.",
-    "genericError": "Die Anfrage ist fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
-    "account": "Konto",
-    "signOut": "Abmelden",
-    "signOutError": "Abmeldung fehlgeschlagen"
-  },
   "chooseLanguage": {
   "title": "Sprache wählen",
   "subtitle": "Du kannst sie später in den Einstellungen ändern.",
@@ -151,5 +132,8 @@
     "openaiLink": "OpenAI API: Datenkontrollen",
     "vercelLink": "Datenschutzhinweis von Vercel",
     "upstashLink": "Datenschutzrichtlinie von Upstash"
-  }
+  },
+  "recipe": {"headerTitle": "Rezept", "notFound": "Rezept nicht gefunden. Geh zurück zur Liste und aktualisiere die Vorschläge.", "minutes": "{{n}} Min.", "have": "Vorhanden: {{list}}", "missing": "Fehlt: {{list}}", "ingredients": "Zutaten", "howTo": "Zubereitung", "source": "Quelle: {{url}}"},
+  "scan": {"title": "Kühlschrankfoto", "subtitle": "Fotografiere deinen Kühlschrank oder wähle ein Bild aus der Galerie. OpenAI erkennt die Produkte, und du kannst sie zum Kühlschrank hinzufügen.", "takePhoto": "Foto aufnehmen", "pickFromGallery": "Aus Galerie wählen", "recognize": "Produkte erkennen", "recognizing": "Wird erkannt...", "addAll": "Alles zum Kühlschrank hinzufügen", "noPermission": "Kein Zugriff auf Kamera oder Galerie.", "nothingFound": "Auf dem Foto wurde nichts erkannt. Füge Produkte manuell hinzu.", "failed": "Das Foto konnte nicht verarbeitet werden"},
+  "privacyHeader": "Datenschutz und Daten"
 }

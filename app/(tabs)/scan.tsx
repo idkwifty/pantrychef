@@ -2,6 +2,7 @@ import { useState } from "react";
 import * as ImagePicker from "expo-image-picker";
 import * as FileSystem from "expo-file-system/legacy";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Chip, PrimaryButton, Screen, Subtitle, Title } from "../../src/components";
 import { useAppStore } from "../../src/store/useAppStore";
 import { detectIngredients } from "../../src/lib/openai";
@@ -9,6 +10,7 @@ import { colors, radius, space } from "../../src/theme";
 import type { DetectedIngredient } from "../../src/types";
 
 export default function ScanScreen() {
+  const { t } = useTranslation();
   const addMany = useAppStore((s) => s.addMany);
   const [photo, setPhoto] = useState<string | null>(null);
   const [detected, setDetected] = useState<DetectedIngredient[]>([]);
@@ -21,7 +23,7 @@ export default function ScanScreen() {
       ? await ImagePicker.requestCameraPermissionsAsync()
       : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      setError("Нет доступа к камере или галерее.");
+      setError(t("scan.noPermission"));
       return;
     }
     const result = fromCamera
@@ -42,30 +44,28 @@ export default function ScanScreen() {
       });
       const items = await detectIngredients(base64);
       setDetected(items);
-      if (!items.length) setError("На фото ничего не распозналось. Добавьте продукты вручную.");
+      if (!items.length) setError(t("scan.nothingFound"));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Не удалось разобрать фото");
+      setError(e instanceof Error ? e.message : t("scan.failed"));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <Screen>
+    <Screen safeTop>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 48 }}>
-        <Title>Фото холодильника</Title>
-        <Subtitle>
-          Сфотографируйте холодильник или выберите снимок. OpenAI распознает продукты, и вы сможете добавить их в холодильник.
-        </Subtitle>
+        <Title>{t("scan.title")}</Title>
+        <Subtitle>{t("scan.subtitle")}</Subtitle>
         <View style={{ height: space.md }} />
-        <PrimaryButton label="Снять фото" onPress={() => pick(true)} />
+        <PrimaryButton label={t("scan.takePhoto")} onPress={() => pick(true)} />
         <View style={{ height: 10 }} />
-        <PrimaryButton label="Выбрать из галереи" onPress={() => pick(false)} />
+        <PrimaryButton label={t("scan.pickFromGallery")} onPress={() => pick(false)} />
         {photo && (
           <>
             <Image source={{ uri: photo }} style={styles.preview} />
             <PrimaryButton
-              label={busy ? "Распознаём..." : "Распознать продукты"}
+              label={busy ? t("scan.recognizing") : t("scan.recognize")}
               onPress={analyze}
               disabled={busy}
             />
@@ -79,7 +79,7 @@ export default function ScanScreen() {
         </View>
         {detected.length > 0 && (
           <PrimaryButton
-            label="Добавить всё в холодильник"
+            label={t("scan.addAll")}
             onPress={() => {
               addMany(
                 detected.map((item) => item.name),
