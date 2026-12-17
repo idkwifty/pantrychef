@@ -15,7 +15,7 @@ type Props = {
 };
 
 /**
- * Акцентная карточка (оливковый) — порт карточки из moss-glass-controls.
+ * Акцентная карточка (оливково-коричневая) — порт карточки из moss-glass-controls.
  * Наследует радиусы, цвет обода и направление света у ActionButton.
  * Обод не анимируется: бегущий градиент остаётся признаком действия (кнопки).
  * По DESIGN.md — максимум одна такая карточка на экран (лучшее совпадение).
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     padding: 8,
     borderWidth: 1,
-    borderColor: "rgba(255,236,214,0.18)",
+    borderColor: "rgba(255,248,233,0.18)",
     boxShadow: `inset 0 1px 0 ${A.highlight}`,
   },
   media: { borderRadius: 16, overflow: "hidden" },

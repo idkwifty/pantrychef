@@ -5,11 +5,13 @@
     "scheme": "pantrychef",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
+      "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#F5EEE4"
+      "backgroundColor": "#FCF2DC"
     },
     "ios": {
       "supportsTablet": true,
@@ -21,7 +23,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F5EEE4"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#E08949"
       },
       "package": "app.pantrychef",
       "permissions": [
@@ -31,6 +34,7 @@
     },
     "web": {
       "bundler": "metro",
+      "favicon": "./assets/favicon.png",
       "output": "single"
     },
     "plugins": [
