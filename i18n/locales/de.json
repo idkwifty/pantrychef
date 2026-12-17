@@ -16,7 +16,22 @@
     "genericError": "Die Anfrage ist fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
     "account": "Konto",
     "signOut": "Abmelden",
-    "signOutError": "Abmeldung fehlgeschlagen"
+    "signOutError": "Abmeldung fehlgeschlagen",
+    "deleteAccount": "Konto löschen",
+    "deleteAccountTitle": "Konto dauerhaft löschen?",
+    "deleteAccountMessage": "Dein Supabase-Konto und die lokal auf diesem Gerät gespeicherten PantryChef-Daten werden gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden. Bereits an externe Anbieter übermittelte Daten können gemäß deren Richtlinien gespeichert bleiben.",
+    "deleteAccountErrorTitle": "Konto konnte nicht gelöscht werden",
+    "deleteAccountErrors": {
+      "api_not_configured": "Der App-Server ist noch nicht eingerichtet.",
+      "session_expired": "Deine Sitzung ist abgelaufen. Melde dich erneut an und versuche es noch einmal.",
+      "unauthorized": "Deine Anmeldung ist nicht mehr gültig. Melde dich erneut an und versuche es noch einmal.",
+      "not_configured": "Die Serverauthentifizierung ist nicht eingerichtet.",
+      "unavailable": "Dein Konto konnte gerade nicht überprüft werden. Versuche es gleich noch einmal.",
+      "invalid_api_url": "Die API-Adresse ist nicht korrekt eingerichtet.",
+      "network_error": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "account_deletion_not_configured": "Die Kontolöschung ist auf dem Server nicht eingerichtet. Wende dich an den Support.",
+      "account_deletion_failed": "Der Server konnte dein Konto nicht löschen. Versuche es erneut oder wende dich an den Support."
+    }
   },
   "chooseLanguage": {
   "title": "Sprache wählen",
@@ -74,7 +89,16 @@
   "missingCount": "{{n}} fehlen",
   "canCook": "kann gekocht werden",
   "missingList": "Außerdem: {{list}}",
-  "empty": "Tippe auf „Vorschläge aktualisieren“, um Gerichte zu finden."
+  "empty": "Tippe auf „Vorschläge aktualisieren“, um Gerichte zu finden.",
+  "regionalTitle": "Beliebt in deiner Region",
+  "regionalHint": "Deine Region wird anhand der Ländereinstellung deines Geräts bestimmt. Teile ein Rezept mit anderen; Empfehlungen erscheinen, sobald zwei verschiedene Personen dafür stimmen.",
+  "regionalVotes": "Von {{n}} Personen gewählt",
+  "recommend": "In meiner Region empfehlen",
+  "recommending": "Wird gesendet…",
+  "recommendSuccess": "Danke! Das Rezept wurde den regionalen Empfehlungen hinzugefügt.",
+  "recommendDuplicate": "Du hast dieses Gericht bereits empfohlen.",
+  "regionalUnavailable": "Regionale Empfehlungen sind derzeit nicht verfügbar.",
+  "regionUnavailable": "Das Land deines Geräts konnte nicht erkannt werden. Prüfe die Region in den Systemeinstellungen."
   },
   "products": {
   "title": "Was hast du zu Hause?",
@@ -130,15 +154,31 @@
     "deleteDone": "Lokale App-Daten wurden gelöscht.",
     "deleteError": "Lokale Daten konnten nicht gelöscht werden. Bitte versuche es erneut."
   },
+  "support": {
+    "title": "Hilfe und Support",
+    "intro": "Hier findest du schnelle Hilfe zu deinem PantryChef-Konto, Rezepten und Datenschutz.",
+    "accountTitle": "Konto",
+    "accountBody": "Melde dich mit der E-Mail-Adresse und dem Passwort an, die du bei der Registrierung verwendet hast. Unter Konto in den Einstellungen kannst du dein Konto dauerhaft löschen.",
+    "recipesTitle": "Rezepte und Fotoscan",
+    "recipesBody": "Für Rezepte und die Zutaten-Erkennung brauchst du eine Internetverbindung. Prüfe bei einem Fehler die Verbindung und versuche es erneut.",
+    "privacyTitle": "Datenschutz",
+    "privacyBody": "Erfahre, welche Daten PantryChef und seine Dienstanbieter verarbeiten und wie du dein Konto und lokale App-Daten löschst.",
+    "privacyLink": "Datenschutzhinweis öffnen",
+    "contactTitle": "Support kontaktieren"
+  },
   "privacy": {
     "title": "Datenschutz und Daten",
-    "updated": "Zuletzt aktualisiert: 2. Dezember 2026",
+    "updated": "Zuletzt aktualisiert: 16. Dezember 2026",
     "overviewTitle": "Überblick",
-    "overview": "PantryChef funktioniert ohne Konto. Wir verwenden die hier beschriebenen Informationen, um die Funktionen bereitzustellen, die du nutzt.",
+    "overview": "PantryChef erfordert ein Konto, das mit Supabase Auth erstellt wird. Wir verwenden die hier beschriebenen Informationen, um die Funktionen bereitzustellen, die du nutzt.",
+    "accountDataTitle": "Konto- und Anmeldedaten",
+    "accountData": "Bei der Registrierung und Anmeldung verarbeitet Supabase Auth deine E-Mail-Adresse und Authentifizierungsdaten, um dein Konto einzurichten und zu schützen. Vorrat und Einstellungen bleiben lokal gespeichert und werden nicht mit deinem Supabase-Konto synchronisiert. Die App speichert deine Sitzung auf diesem Gerät.",
     "localTitle": "Auf deinem Gerät gespeicherte Daten",
     "local": "Vorratszutaten, Ernährungseinstellungen (einschließlich Allergien), bevorzugte Küchen und Schärfe, Diensteinstellungen, eingegebene API-Schlüssel und die gewählte Sprache werden im lokalen App-Speicher dieses Geräts gespeichert. Sie werden nicht mit einem PantryChef-Konto synchronisiert. Generierte Ergebnisse bleiben im Arbeitsspeicher und werden nicht dauerhaft gespeichert. Mit „Lokale Daten löschen“ in den Einstellungen kannst du die gespeicherten App-Daten entfernen.",
     "aiTitle": "Wann Daten gesendet werden",
     "ai": "Wenn du Rezepte oder einen Speiseplan anforderst, sendet die App Zutaten, Sprache und relevante Ernährungseinstellungen einschließlich Allergien an unsere API. Wenn du „Zutaten erkennen“ auswählst, wird das ausgewählte Foto zur Erkennung gesendet. Vor dem Start der Erkennung wird kein Foto gesendet.",
+    "regionalTitle": "Regionale Empfehlungen",
+    "regional": "Nur wenn du auf „In meiner Region empfehlen“ tippst, sendet PantryChef Titel, Zutaten, Anleitung und Foto des Rezepts sowie den Ländercode aus den Regionseinstellungen deines Geräts an den Server. Supabase speichert das Rezept und eine interne Konto-ID, damit ein Konto nicht mehrfach für dasselbe Gericht stimmen kann. Andere Nutzer in der Region sehen das Rezept erst, wenn mindestens zwei verschiedene Konten dafür gestimmt haben. Beim Löschen deines Kontos werden deine Stimmen entfernt.",
     "sharingTitle": "Dienstanbieter",
     "sharing": "Unsere API wird auf Vercel betrieben und leitet KI-Anfragen je nach Serverkonfiguration direkt an OpenAI oder über Vercel AI Gateway weiter. Vercel verarbeitet die IP-Adresse der Anfrage und technische Metadaten für Hosting und Sicherheit. TheMealDB erhält nur den englischen Namen des Gerichts, um ein passendes Rezeptfoto zu finden; es erhält weder dein Foto noch Vorratszutaten oder Einstellungen. Upstash Redis erhält einen Einweg-Hash der IP-Adresse zur Begrenzung der Anfragen; Fotos, Zutaten und Einstellungen werden nicht dorthin übertragen. Wir verkaufen keine personenbezogenen Daten und verwenden keine Werbe-Tracker.",
     "retentionTitle": "Speicherung und Löschung",
@@ -146,8 +186,9 @@
     "securityTitle": "Speicherung und Sicherheit",
     "security": "Auf dem Gerät gespeicherte Daten liegen im App-Speicher des Betriebssystems und werden von PantryChef selbst nicht verschlüsselt. Schütze dein Gerät mit einer Bildschirmsperre. KI-Rezepte können Fehler enthalten und garantieren bei Allergien keine Lebensmittelsicherheit; prüfe stets Etiketten und Zutaten.",
     "rightsTitle": "Deine Wahl und Kontakt",
-    "rights": "Unter Einstellungen kannst du das gespeicherte Profil, den Vorrat, Diensteinstellungen und die Sprache von diesem Gerät löschen. Bei Fragen zum Datenschutz oder zur Verarbeitung durch PantryChef kontaktiere:",
+    "rights": "Unter Einstellungen kannst du dein PantryChef-Konto und die lokal auf diesem Gerät gespeicherten App-Daten löschen. Bereits an externe Anbieter übermittelte Daten können dadurch nicht zurückgerufen werden; es gelten deren Aufbewahrungsregeln. Bei Fragen zum Datenschutz oder zur Verarbeitung durch PantryChef kontaktiere:",
     "providersTitle": "Datenschutzhinweise der Anbieter",
+    "supabaseLink": "Datenschutzhinweis von Supabase",
     "openaiLink": "OpenAI API: Datenkontrollen",
     "vercelLink": "Datenschutzhinweis von Vercel",
     "upstashLink": "Datenschutzrichtlinie von Upstash"

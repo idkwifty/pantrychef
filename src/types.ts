@@ -45,6 +45,7 @@ export type NormalizedRecipe = {
   id: string;
   provider: ProviderId;
   title: string;
+  canonicalTitle?: string;
   image?: string;
   sourceUrl?: string;
   cuisine?: string;

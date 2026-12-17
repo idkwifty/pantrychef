@@ -1,6 +1,7 @@
 import type { DetectedIngredient, NormalizedRecipe, Preferences } from "../types";
 import { canonicalName } from "./normalize";
 import { Platform } from "react-native";
+import { supabase } from "../auth/supabase";
 
 // On web, call the API on the same deployment so preview and production domains work.
 const API_URL = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === "web" ? "/api/openai" : "");
@@ -9,11 +10,17 @@ async function callProxy(body: unknown) {
   if (!API_URL) {
     throw new Error("Set EXPO_PUBLIC_API_URL to your deployed /api/openai URL for native builds.");
   }
+  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError || !session) throw new Error("Sign in to use PantryChef services.");
   let res: Response;
   try {
     res = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${session.access_token}`,
+      },
       body: JSON.stringify(body),
     });
   } catch {
@@ -78,6 +85,7 @@ export async function generateRecipes(opts: {
       id: `ai:${Date.now()}-${index}`,
       provider: "ai" as const,
       title: String(row.title).slice(0, 120),
+      canonicalTitle: typeof row.imageSearchTerm === "string" ? row.imageSearchTerm.slice(0, 120) : undefined,
       image: typeof row.image === "string" && row.image.startsWith("https://") ? row.image : undefined,
       cuisine: typeof row.cuisine === "string" ? row.cuisine.slice(0, 60) : undefined,
       instructions: typeof row.instructions === "string" ? row.instructions.slice(0, 4000) : undefined,

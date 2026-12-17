@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "PantryChef używa aparatu, aby zeskanować lodówkę i rozpoznać składniki.",
+    "NSPhotoLibraryUsageDescription": "PantryChef używa wybranych zdjęć, aby rozpoznać składniki w lodówce."
+  }
+}

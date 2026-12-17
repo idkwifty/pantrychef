@@ -16,7 +16,22 @@
     "genericError": "The request failed. Check your connection and try again.",
     "account": "Account",
     "signOut": "Sign out",
-    "signOutError": "Could not sign out"
+    "signOutError": "Could not sign out",
+    "deleteAccount": "Delete account",
+    "deleteAccountTitle": "Permanently delete your account?",
+    "deleteAccountMessage": "Your Supabase account and PantryChef data stored on this device will be deleted. This cannot be undone. Data already sent to external providers may be retained under their policies.",
+    "deleteAccountErrorTitle": "Could not delete account",
+    "deleteAccountErrors": {
+      "api_not_configured": "The app server is not configured yet.",
+      "session_expired": "Your session expired. Sign in again and retry.",
+      "unauthorized": "Your sign-in is no longer valid. Sign in again and retry.",
+      "not_configured": "Server authentication is not configured.",
+      "unavailable": "Could not verify your account right now. Try again shortly.",
+      "invalid_api_url": "The API address is not configured correctly.",
+      "network_error": "Could not reach the server. Check your connection and try again.",
+      "account_deletion_not_configured": "Account deletion is not configured on the server. Contact support.",
+      "account_deletion_failed": "The server could not delete your account. Try again or contact support."
+    }
   },
   "chooseLanguage": {
   "title": "Choose your language",
@@ -74,7 +89,16 @@
   "missingCount": "{{n}} missing",
   "canCook": "ready to cook",
   "missingList": "Also needed: {{list}}",
-  "empty": "Tap “Refresh suggestions” to find dishes."
+  "empty": "Tap “Refresh suggestions” to find dishes.",
+  "regionalTitle": "Popular in your region",
+  "regionalHint": "Your region comes from your device country setting. Tap to share a generated recipe; recommendations appear after two different people vote for it.",
+  "regionalVotes": "Chosen by {{n}} people",
+  "recommend": "Recommend in my region",
+  "recommending": "Sending…",
+  "recommendSuccess": "Thanks! The recipe was added to regional recommendations.",
+  "recommendDuplicate": "You already recommended this dish.",
+  "regionalUnavailable": "Regional recommendations are temporarily unavailable.",
+  "regionUnavailable": "Could not detect your device country. Check the region in your system settings."
   },
   "products": {
   "title": "What's at home?",
@@ -131,15 +155,31 @@
     "deleteCancel": "Cancel",
     "deleteError": "Could not delete local data. Please try again."
   },
+  "support": {
+    "title": "Help & support",
+    "intro": "Find quick help with your PantryChef account, recipes, and privacy below.",
+    "accountTitle": "Account",
+    "accountBody": "Sign in with the email address and password you used to register. You can permanently delete your account in Settings under Account.",
+    "recipesTitle": "Recipes and photo scanning",
+    "recipesBody": "Recipe generation and ingredient recognition need an internet connection. If a request fails, check your connection and try again.",
+    "privacyTitle": "Privacy",
+    "privacyBody": "See what information PantryChef and its service providers process, and how to delete your account and local app data.",
+    "privacyLink": "Read the privacy policy",
+    "contactTitle": "Contact support"
+  },
   "privacy": {
     "title": "Privacy & data",
-    "updated": "Last updated: December 2, 2026",
+    "updated": "Last updated: December 16, 2026",
     "overviewTitle": "Overview",
-    "overview": "PantryChef works without an account. We use the information described here to provide the features you choose to use.",
+    "overview": "PantryChef requires an account created with Supabase Auth. We use the information described here to provide the features you choose to use.",
+    "accountDataTitle": "Account and sign-in data",
+    "accountData": "When you create an account or sign in, Supabase Auth processes your email address and authentication credentials to create and secure your account. Your pantry and preferences remain stored locally and are not synced to your Supabase account. The app stores your sign-in session on this device.",
     "localTitle": "Data stored on your device",
     "local": "Your pantry items, dietary preferences (including allergies), cuisine and spice preferences, provider settings, any API keys you enter, and selected language are stored in the app's local storage on this device. They are not synced to a PantryChef account. Generated results are kept in memory and are not saved to persistent storage. Use Delete local data in Settings to clear the saved app data.",
     "aiTitle": "When data is sent",
     "ai": "When you request recipes or a meal plan, the app sends your pantry items, selected language, and relevant dietary preferences, including allergies, to our API. When you choose Recognize products, the selected photo is sent for ingredient recognition. A photo is not sent before you start recognition.",
+    "regionalTitle": "Regional recommendations",
+    "regional": "Only when you tap “Recommend in my region”, PantryChef sends the recipe title, ingredients, instructions and photo, together with the country code from your device region settings. Supabase stores the recipe and an internal account ID to prevent repeat votes from one account. A recipe is shown to others in that region only after at least two different accounts vote for it. Deleting your account removes its votes.",
     "sharingTitle": "Service providers",
     "sharing": "Our API runs on Vercel and forwards AI requests to OpenAI, either directly or through Vercel AI Gateway, depending on server configuration. Vercel processes the request IP address and technical metadata to host and secure the service. TheMealDB receives only an English dish name to find a matching recipe photo; it does not receive your photo, pantry, or preferences. Upstash Redis receives a one-way hash of the request IP address to enforce rate limits; it does not receive your photo, pantry, or preferences. We do not sell personal data or use advertising trackers.",
     "retentionTitle": "Retention and deletion",
@@ -147,8 +187,9 @@
     "securityTitle": "Storage and safety",
     "security": "Data saved on the device uses the operating system's app storage and is not encrypted by PantryChef itself. Protect your device with its screen lock. AI-generated recipes can be wrong and cannot guarantee that food is safe for an allergy; always check product labels and ingredients.",
     "rightsTitle": "Your choices and contact",
-    "rights": "You can use Delete local data in Settings to remove the app's saved profile, pantry, provider settings, and language from this device. For privacy questions or requests about data handled by PantryChef, contact:",
+    "rights": "You can delete your PantryChef account and the app's local data on this device in Settings. Account deletion cannot recall data already received by external providers; their retention policies apply. For privacy questions or requests about data handled by PantryChef, contact:",
     "providersTitle": "Provider privacy information",
+    "supabaseLink": "Supabase privacy notice",
     "openaiLink": "OpenAI API data controls",
     "vercelLink": "Vercel privacy notice",
     "upstashLink": "Upstash privacy policy"

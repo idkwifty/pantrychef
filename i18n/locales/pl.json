@@ -16,7 +16,22 @@
     "genericError": "Żądanie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.",
     "account": "Konto",
     "signOut": "Wyloguj się",
-    "signOutError": "Nie udało się wylogować"
+    "signOutError": "Nie udało się wylogować",
+    "deleteAccount": "Usuń konto",
+    "deleteAccountTitle": "Usunąć konto na stałe?",
+    "deleteAccountMessage": "Twoje konto Supabase i lokalne dane PantryChef na tym urządzeniu zostaną usunięte. Tej czynności nie można cofnąć. Dane wysłane wcześniej do zewnętrznych usług mogą być przechowywane zgodnie z ich zasadami.",
+    "deleteAccountErrorTitle": "Nie udało się usunąć konta",
+    "deleteAccountErrors": {
+      "api_not_configured": "Serwer aplikacji nie jest jeszcze skonfigurowany.",
+      "session_expired": "Sesja wygasła. Zaloguj się ponownie i spróbuj jeszcze raz.",
+      "unauthorized": "Dane logowania nie są już ważne. Zaloguj się ponownie i spróbuj jeszcze raz.",
+      "not_configured": "Uwierzytelnianie serwera nie jest skonfigurowane.",
+      "unavailable": "Nie można teraz zweryfikować konta. Spróbuj ponownie za chwilę.",
+      "invalid_api_url": "Adres API jest skonfigurowany nieprawidłowo.",
+      "network_error": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+      "account_deletion_not_configured": "Usuwanie konta nie jest skonfigurowane na serwerze. Skontaktuj się z pomocą techniczną.",
+      "account_deletion_failed": "Serwer nie mógł usunąć konta. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."
+    }
   },
   "chooseLanguage": {
   "title": "Wybierz język",
@@ -74,7 +89,16 @@
   "missingCount": "brakuje {{n}}",
   "canCook": "można gotować",
   "missingList": "Jeszcze: {{list}}",
-  "empty": "Naciśnij „Odśwież propozycje”, aby znaleźć dania."
+  "empty": "Naciśnij „Odśwież propozycje”, aby znaleźć dania.",
+  "regionalTitle": "Popularne w Twoim regionie",
+  "regionalHint": "Region jest określany na podstawie ustawienia kraju na urządzeniu. Udostępnij wygenerowany przepis; rekomendacje pojawią się po głosach dwóch różnych osób.",
+  "regionalVotes": "Wybrane przez {{n}} osób",
+  "recommend": "Poleć w moim regionie",
+  "recommending": "Wysyłanie…",
+  "recommendSuccess": "Dziękujemy! Przepis dodano do regionalnych rekomendacji.",
+  "recommendDuplicate": "Ten przepis został już przez Ciebie polecony.",
+  "regionalUnavailable": "Rekomendacje regionalne są chwilowo niedostępne.",
+  "regionUnavailable": "Nie można ustalić kraju urządzenia. Sprawdź region w ustawieniach systemu."
     },
   "products": {
   "title": "Co masz w domu?",
@@ -130,15 +154,31 @@
     "deleteDone": "Lokalne dane aplikacji zostały usunięte.",
     "deleteError": "Nie udało się usunąć danych lokalnych. Spróbuj ponownie."
   },
+  "support": {
+    "title": "Pomoc i wsparcie",
+    "intro": "Znajdziesz tu pomoc dotyczącą konta PantryChef, przepisów i prywatności.",
+    "accountTitle": "Konto",
+    "accountBody": "Zaloguj się przy użyciu adresu e-mail i hasła podanych podczas rejestracji. Konto możesz trwale usunąć w Ustawieniach w sekcji Konto.",
+    "recipesTitle": "Przepisy i skanowanie zdjęć",
+    "recipesBody": "Tworzenie przepisów i rozpoznawanie składników wymaga połączenia z internetem. Jeśli żądanie się nie powiedzie, sprawdź połączenie i spróbuj ponownie.",
+    "privacyTitle": "Prywatność",
+    "privacyBody": "Sprawdź, jakie dane przetwarza PantryChef i jego usługodawcy oraz jak usunąć konto i lokalne dane aplikacji.",
+    "privacyLink": "Otwórz politykę prywatności",
+    "contactTitle": "Skontaktuj się ze wsparciem"
+  },
   "privacy": {
     "title": "Prywatność i dane",
-    "updated": "Ostatnia aktualizacja: 2 grudnia 2026 r.",
+    "updated": "Ostatnia aktualizacja: 16 grudnia 2026 r.",
     "overviewTitle": "Informacje ogólne",
-    "overview": "PantryChef działa bez konta. Wykorzystujemy opisane tutaj informacje, aby udostępniać funkcje, z których zdecydujesz się korzystać.",
+    "overview": "PantryChef wymaga konta utworzonego za pomocą Supabase Auth. Wykorzystujemy opisane tutaj informacje, aby udostępniać funkcje, z których zdecydujesz się korzystać.",
+    "accountDataTitle": "Dane konta i logowania",
+    "accountData": "Podczas rejestracji i logowania Supabase Auth przetwarza Twój adres e-mail i dane uwierzytelniające, aby utworzyć i zabezpieczyć konto. Spiżarnia i preferencje są przechowywane lokalnie i nie są synchronizowane z kontem Supabase. Aplikacja zapisuje sesję logowania na tym urządzeniu.",
     "localTitle": "Dane na urządzeniu",
     "local": "Produkty w spiżarni, preferencje żywieniowe (w tym alergie), ulubione kuchnie, poziom ostrości, ustawienia usług, wprowadzone klucze API i wybrany język są przechowywane w lokalnej pamięci aplikacji na tym urządzeniu. Nie są synchronizowane z kontem PantryChef. Wygenerowane wyniki są przechowywane tylko w pamięci i nie są zapisywane trwale. Użyj opcji „Usuń dane lokalne” w Ustawieniach, aby usunąć zapisane dane aplikacji.",
     "aiTitle": "Kiedy wysyłamy dane",
     "ai": "Gdy prosisz o przepisy lub plan posiłków, aplikacja wysyła do naszego API produkty, wybrany język i potrzebne preferencje żywieniowe, w tym alergie. Po wybraniu opcji rozpoznawania produktów zdjęcie jest wysyłane do analizy. Zdjęcie nie jest wysyłane przed rozpoczęciem rozpoznawania.",
+    "regionalTitle": "Rekomendacje regionalne",
+    "regional": "Tylko po naciśnięciu „Poleć w moim regionie” PantryChef wysyła na serwer tytuł, składniki, instrukcje i zdjęcie przepisu oraz kod kraju z ustawień regionalnych urządzenia. Supabase zapisuje przepis i wewnętrzny identyfikator konta, aby jedno konto nie mogło ponownie głosować na to samo danie. Przepis pojawi się innym użytkownikom regionu po głosach co najmniej dwóch różnych kont. Usunięcie konta usuwa jego głosy.",
     "sharingTitle": "Dostawcy usług",
     "sharing": "Nasze API działa w Vercel i przekazuje żądania AI do OpenAI bezpośrednio lub przez Vercel AI Gateway, zależnie od konfiguracji serwera. Vercel przetwarza adres IP żądania i metadane techniczne w celu hostowania i zabezpieczania usługi. TheMealDB otrzymuje tylko angielską nazwę dania, aby znaleźć pasujące zdjęcie; nie otrzymuje zdjęcia użytkownika, produktów ze spiżarni ani preferencji. Upstash Redis otrzymuje jednokierunkowy skrót adresu IP do ograniczania liczby żądań; zdjęcia, produkty i preferencje nie są tam wysyłane. Nie sprzedajemy danych osobowych ani nie używamy trackerów reklamowych.",
     "retentionTitle": "Przechowywanie i usuwanie",
@@ -146,8 +186,9 @@
     "securityTitle": "Przechowywanie i bezpieczeństwo",
     "security": "Dane zapisane na urządzeniu znajdują się w pamięci aplikacji systemu operacyjnego i nie są szyfrowane przez sam PantryChef. Zabezpiecz urządzenie blokadą ekranu. Przepisy AI mogą zawierać błędy i nie gwarantują bezpieczeństwa przy alergii; zawsze sprawdzaj etykiety i skład produktów.",
     "rightsTitle": "Twoje wybory i kontakt",
-    "rights": "W Ustawieniach możesz usunąć z tego urządzenia zapisany profil, spiżarnię, ustawienia usług i język. W sprawach prywatności lub przetwarzania danych przez PantryChef skontaktuj się:",
+    "rights": "W Ustawieniach możesz usunąć konto PantryChef oraz lokalne dane aplikacji z tego urządzenia. Usunięcie konta nie może cofnąć danych przekazanych wcześniej zewnętrznym usługodawcom; obowiązują ich zasady przechowywania. W sprawach prywatności lub przetwarzania danych przez PantryChef skontaktuj się:",
     "providersTitle": "Informacje o prywatności dostawców",
+    "supabaseLink": "Informacja o prywatności Supabase",
     "openaiLink": "Kontrola danych OpenAI API",
     "vercelLink": "Informacja o prywatności Vercel",
     "upstashLink": "Polityka prywatności Upstash"

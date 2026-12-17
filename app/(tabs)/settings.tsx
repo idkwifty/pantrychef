@@ -6,6 +6,7 @@ import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
 import { clearSavedLanguage, LANGUAGES, setLanguage } from "../../i18n";
 import { supabase } from "../../src/auth/supabase";
+import { deleteCurrentAccount } from "../../src/auth/deleteAccount";
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
@@ -42,12 +43,36 @@ export default function SettingsScreen() {
     ]);
   }
 
+  function confirmDeleteAccount() {
+    Alert.alert(t("auth.deleteAccountTitle"), t("auth.deleteAccountMessage"), [
+      { text: t("settings.deleteCancel"), style: "cancel" },
+      {
+        text: t("auth.deleteAccount"),
+        style: "destructive",
+        onPress: async () => {
+          try {
+            await deleteCurrentAccount();
+            clearLocalData();
+            await useAppStore.persist.clearStorage();
+            await clearSavedLanguage();
+            router.replace("/auth");
+          } catch (error) {
+            const code = error instanceof Error ? error.message : "account_deletion_failed";
+            Alert.alert(t("auth.deleteAccountErrorTitle"), t(`auth.deleteAccountErrors.${code}`, { defaultValue: t("auth.deleteAccountErrors.account_deletion_failed") }));
+          }
+        },
+      },
+    ]);
+  }
+
   return (
     <Screen safeTop>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 48 }}>
         <Title>{t("settings.language")}</Title>
         <Text style={styles.section}>{t("auth.account")}</Text>
         <GhostButton label={t("auth.signOut")} onPress={signOut} />
+        <View style={{ height: space.sm }} />
+        <GhostButton label={t("auth.deleteAccount")} onPress={confirmDeleteAccount} />
         <View style={{ height: space.md }} />
         {LANGUAGES.map((lang) => {
           const active = i18n.language === lang.code;
@@ -79,6 +104,14 @@ export default function SettingsScreen() {
           }}
         />
         <Text style={styles.section}>{t("settings.privacy")}</Text>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => router.push("../support")}
+          style={styles.actionRow}
+        >
+          <Text style={styles.actionText}>{t("support.title")}</Text>
+          <Text style={styles.chevron}>›</Text>
+        </Pressable>
         <Pressable
           accessibilityRole="link"
           onPress={() => router.push("../privacy")}

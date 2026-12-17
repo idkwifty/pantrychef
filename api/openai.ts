@@ -1,5 +1,6 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
+import { verifyBearerToken } from "../src/server/supabase";
 
 const GATEWAY_KEY = process.env.AI_GATEWAY_API_KEY;
 const OPENAI_KEY = process.env.OPENAI_API_KEY;
@@ -146,10 +147,14 @@ export default async function handler(req: any, res: any) {
     res.setHeader("Vary", "Origin");
   }
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
 
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  const auth = await verifyBearerToken(req);
+  if ("error" in auth) {
+    return res.status(auth.error === "unauthorized" ? 401 : 503).json({ error: auth.error });
+  }
   if (!API_KEY) return res.status(500).json({ error: "Add AI_GATEWAY_API_KEY or OPENAI_API_KEY in Vercel Environment Variables" });
 
   const contentLength = Number(req.headers["content-length"]);

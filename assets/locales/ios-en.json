@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "PantryChef uses the camera to scan your fridge and identify ingredients.",
+    "NSPhotoLibraryUsageDescription": "PantryChef uses selected photos to identify ingredients in your fridge."
+  }
+}

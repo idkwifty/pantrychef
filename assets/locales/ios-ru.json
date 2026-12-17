@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "PantryChef использует камеру, чтобы сфотографировать холодильник и распознать продукты.",
+    "NSPhotoLibraryUsageDescription": "PantryChef использует выбранные фото, чтобы распознать продукты в холодильнике."
+  }
+}

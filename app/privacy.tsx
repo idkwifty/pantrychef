@@ -23,8 +23,10 @@ export default function PrivacyScreen() {
         <Title>{t("privacy.title")}</Title>
         <Text style={styles.updated}>{t("privacy.updated")}</Text>
         <PolicySection title={t("privacy.overviewTitle")} children={t("privacy.overview")} />
+        <PolicySection title={t("privacy.accountDataTitle")} children={t("privacy.accountData")} />
         <PolicySection title={t("privacy.localTitle")} children={t("privacy.local")} />
         <PolicySection title={t("privacy.aiTitle")} children={t("privacy.ai")} />
+        <PolicySection title={t("privacy.regionalTitle")} children={t("privacy.regional")} />
         <PolicySection title={t("privacy.sharingTitle")} children={t("privacy.sharing")} />
         <PolicySection title={t("privacy.retentionTitle")} children={t("privacy.retention")} />
         <PolicySection title={t("privacy.securityTitle")} children={t("privacy.security")} />
@@ -41,6 +43,9 @@ export default function PrivacyScreen() {
         </View>
         <Pressable accessibilityRole="link" onPress={() => Linking.openURL("https://developers.openai.com/api/docs/guides/your-data")} style={styles.emailLink}>
           <Text style={styles.email}>{t("privacy.openaiLink")}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="link" onPress={() => Linking.openURL("https://supabase.com/privacy")} style={styles.emailLink}>
+          <Text style={styles.email}>{t("privacy.supabaseLink")}</Text>
         </Pressable>
         <Pressable accessibilityRole="link" onPress={() => Linking.openURL("https://vercel.com/legal/privacy-notice")} style={styles.emailLink}>
           <Text style={styles.email}>{t("privacy.vercelLink")}</Text>
