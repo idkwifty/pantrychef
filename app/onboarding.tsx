@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
-import { Chip, Field, PrimaryButton, Title } from "../src/components";
+import { Chip, Field, PrimaryButton, Title, Logo } from "../src/components";
 import {
   ALLERGY_OPTIONS,
   CUISINE_OPTIONS,
@@ -58,7 +58,7 @@ export default function Onboarding() {
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         {step === 0 && (
           <>
-            <Text style={styles.emoji}>🥗</Text>
+            <View style={styles.logo}><Logo size={80} label="" /></View>
             <Title>{t("onboarding.welcomeTitle")}</Title>
             <Text style={styles.lead}>{t("onboarding.welcomeLead")}</Text>
           </>
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   body: { padding: space.lg, paddingBottom: 40 },
-  emoji: { fontSize: 48, marginBottom: 12 },
+  logo: { marginBottom: 12 },
   lead: { marginTop: 10, marginBottom: 18, fontSize: 16, lineHeight: 22, color: colors.muted },
   wrap: { flexDirection: "row", flexWrap: "wrap", marginTop: 8 },
   choice: {
