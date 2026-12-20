@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
   heading: { color: colors.ink, fontSize: 17, fontWeight: "800", marginTop: space.lg, marginBottom: 6 },
   body: { color: colors.muted, lineHeight: 21, marginBottom: 6 },
   link: { alignSelf: "flex-start", paddingVertical: 6 },
-  linkText: { color: colors.forest, fontWeight: "700" },
+  linkText: { color: colors.olive, fontWeight: "700" },
   contact: { marginTop: space.md },
 });

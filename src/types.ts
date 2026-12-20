@@ -51,6 +51,9 @@ export type NormalizedRecipe = {
   cuisine?: string;
   category?: string;
   instructions?: string;
+  servings?: string;
+  ingredientsEstimated?: boolean;
+  instructionsEstimated?: boolean;
   ingredients: NormalizedIngredient[];
   minutes?: number;
 };

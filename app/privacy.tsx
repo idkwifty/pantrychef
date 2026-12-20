@@ -26,6 +26,8 @@ export default function PrivacyScreen() {
         <PolicySection title={t("privacy.accountDataTitle")} children={t("privacy.accountData")} />
         <PolicySection title={t("privacy.localTitle")} children={t("privacy.local")} />
         <PolicySection title={t("privacy.aiTitle")} children={t("privacy.ai")} />
+        <PolicySection title={t("privacy.importTitle")} children={t("privacy.import")} />
+        <PolicySection title={t("privacy.importPlatformsTitle")} children={t("privacy.importPlatforms")} />
         <PolicySection title={t("privacy.regionalTitle")} children={t("privacy.regional")} />
         <PolicySection title={t("privacy.sharingTitle")} children={t("privacy.sharing")} />
         <PolicySection title={t("privacy.retentionTitle")} children={t("privacy.retention")} />

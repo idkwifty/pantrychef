@@ -96,3 +96,29 @@ export async function generateRecipes(opts: {
         .map((name: string) => ({ name: name.slice(0, 100), canonical: canonicalName(name) })),
     }));
 }
+
+export async function importRecipeFromUrl(opts: { url: string; caption?: string; lang: string }): Promise<NormalizedRecipe> {
+  const data = await callProxy({ kind: "import", ...opts });
+  const row = data.recipe;
+  if (!row || typeof row.title !== "string" || !Array.isArray(row.ingredients)) {
+    throw new Error("recipe_content_unavailable");
+  }
+  return {
+    id: `import:${Date.now()}`,
+    provider: "custom",
+    title: row.title.slice(0, 120),
+    canonicalTitle: typeof row.canonicalTitle === "string" ? row.canonicalTitle.slice(0, 120) : undefined,
+    image: typeof row.image === "string" && row.image.startsWith("https://") ? row.image : undefined,
+    sourceUrl: typeof row.sourceUrl === "string" ? row.sourceUrl : opts.url,
+    cuisine: typeof row.cuisine === "string" ? row.cuisine.slice(0, 80) : undefined,
+    minutes: Number.isFinite(row.minutes) ? row.minutes : undefined,
+    servings: typeof row.servings === "string" ? row.servings.slice(0, 80) : undefined,
+    instructions: typeof row.instructions === "string" ? row.instructions.slice(0, 6000) : undefined,
+    ingredientsEstimated: row.ingredientsEstimated === true,
+    instructionsEstimated: row.instructionsEstimated === true,
+    ingredients: row.ingredients
+      .filter((item: unknown) => typeof item === "string")
+      .slice(0, 40)
+      .map((name: string) => ({ name: name.slice(0, 160), canonical: canonicalName(name) })),
+  };
+}

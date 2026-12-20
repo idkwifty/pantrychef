@@ -8,8 +8,8 @@ import { colors, radius, space } from "../../src/theme";
 import { useAuth } from "../../src/auth/AuthProvider";
 
 export default function RecipeScreen() {
-  const { session, ready } = useAuth();
   const { t } = useTranslation();
+  const { session, ready } = useAuth();
   const { id } = useLocalSearchParams<{ id: string }>();
   const lastResults = useAppStore((s) => s.lastResults);
   const recipe = useMemo(
@@ -34,10 +34,17 @@ export default function RecipeScreen() {
         {recipe.image ? <Image source={{ uri: recipe.image }} style={styles.hero} /> : null}
         <Text style={styles.title}>{recipe.title}</Text>
         <Text style={styles.meta}>
-          {recipe.provider}
+          {t(`providers.${recipe.provider}`, { defaultValue: recipe.provider })}
           {recipe.cuisine ? ` · ${recipe.cuisine}` : ""}
           {recipe.minutes ? ` · ${t("recipe.minutes", { n: recipe.minutes })}` : ""}
+          {recipe.servings ? ` · ${recipe.servings}` : ""}
         </Text>
+        {recipe.ingredientsEstimated || recipe.instructionsEstimated ? (
+          <Text style={styles.estimate}>{t("recipes.importApproximate")}</Text>
+        ) : null}
+        {recipe.provider === "custom" ? (
+          <Text style={styles.estimate}>{t("recipes.importAllergyNote")}</Text>
+        ) : null}
         <View style={styles.pills}>
           <Text style={styles.good}>{t("recipe.have", { list: recipe.matched.join(", ") || "—" })}</Text>
           {recipe.missing.length > 0 && (
@@ -67,6 +74,7 @@ const styles = StyleSheet.create({
   hero: { width: "100%", height: 220, borderRadius: radius.lg, marginBottom: 16, backgroundColor: colors.bgAlt },
   title: { fontSize: 26, fontWeight: "800", color: colors.ink },
   meta: { marginTop: 6, color: colors.muted, fontWeight: "600" },
+  estimate: { marginTop: 10, color: colors.terracotta, lineHeight: 20, fontWeight: "600" },
   pills: { marginTop: 14 },
   good: { color: colors.olive, fontWeight: "700", marginBottom: 6 },
   bad: { color: colors.terracotta, fontWeight: "700" },

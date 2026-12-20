@@ -98,7 +98,20 @@
   "recommendSuccess": "Danke! Das Rezept wurde den regionalen Empfehlungen hinzugefügt.",
   "recommendDuplicate": "Du hast dieses Gericht bereits empfohlen.",
   "regionalUnavailable": "Regionale Empfehlungen sind derzeit nicht verfügbar.",
-  "regionUnavailable": "Das Land deines Geräts konnte nicht erkannt werden. Prüfe die Region in den Systemeinstellungen."
+  "regionUnavailable": "Das Land deines Geräts konnte nicht erkannt werden. Prüfe die Region in den Systemeinstellungen.",
+  "importTitle": "Rezept per Link importieren",
+  "importHint": "Füge einen öffentlichen Link ein. Wenn die Plattform den Rezepttext verbirgt, ergänze unten die Bildunterschrift oder Beschreibung.",
+  "importUrlPlaceholder": "Link zum Rezept oder Beitrag",
+  "importCaptionPlaceholder": "Bildunterschrift oder Rezepttext (optional)",
+  "importButton": "Rezept importieren",
+  "importing": "Wird importiert…",
+  "importUrlRequired": "Füge zuerst einen Seitenlink ein.",
+  "importSuccess": "Rezept importiert. Prüfe Mengen und Schritte vor dem Kochen.",
+  "importNeedText": "Die Seite enthält nicht genug Rezeptinformationen. Füge Bildunterschrift, Zutaten oder Rezepttext ein.",
+  "importInvalidUrl": "Gib einen gültigen öffentlichen HTTPS-Link ein.",
+  "importError": "Die Seite konnte nicht importiert werden. Prüfe den Link und versuche es erneut.",
+  "importApproximate": "Einige Mengen oder Schritte sind geschätzt, weil sie in der Quelle fehlten.",
+  "importAllergyNote": "Prüfe Zutaten und Allergene in der Originalquelle. Importierte Rezepte können Fehler enthalten."
   },
   "products": {
   "title": "Was hast du zu Hause?",
@@ -114,7 +127,7 @@
     "onion": "Zwiebel", "tomatoes": "Tomaten", "cheese": "Käse", "pasta": "Nudeln", "garlic": "Knoblauch"
   }
     },
-  "providers": { "ai": "Künstliche Intelligenz", "local": "Integrierte Rezepte" 
+  "providers": { "ai": "Künstliche Intelligenz", "local": "Integrierte Rezepte", "custom": "Importiertes Rezept"
   },
   "block": {
   "allergen": "Allergen",
@@ -176,6 +189,10 @@
     "localTitle": "Auf deinem Gerät gespeicherte Daten",
     "local": "Vorratszutaten, Ernährungseinstellungen (einschließlich Allergien), bevorzugte Küchen und Schärfe, Diensteinstellungen, eingegebene API-Schlüssel und die gewählte Sprache werden im lokalen App-Speicher dieses Geräts gespeichert. Sie werden nicht mit einem PantryChef-Konto synchronisiert. Generierte Ergebnisse bleiben im Arbeitsspeicher und werden nicht dauerhaft gespeichert. Mit „Lokale Daten löschen“ in den Einstellungen kannst du die gespeicherten App-Daten entfernen.",
     "aiTitle": "Wann Daten gesendet werden",
+    "importTitle": "Rezeptimporte",
+    "import": "Wenn du einen Link zum Import einfügst, öffnet der PantryChef-Server die öffentliche HTTPS-Seite und liest verfügbaren Rezepttext sowie Metadaten aus. Dieser Text wird an den KI-Anbieter gesendet, um Zutaten, Mengen und Schritte aufzubereiten. Private Beiträge und Inhalte, die nur nach der Anmeldung verfügbar sind, können nicht importiert werden. Wenn ein Beitrag keinen Rezepttext enthält, kannst du die Bildunterschrift einfügen. Importierte Rezepte bleiben im App-Speicher, bis du sie über regionale Empfehlungen teilst.",
+    "importPlatformsTitle": "Öffentliche Daten aus sozialen Netzwerken",
+    "importPlatforms": "Bei öffentlichen TikTok-Links kann der Server TikTok-oEmbed-Daten anfragen, bei Instagram und Facebook öffentliche Meta-oEmbed-Daten und bei YouTube oEmbed-Metadaten. Die Plattform erhält die Beitrags-URL und kann Titel oder Bildunterschrift zurückgeben, aber kein garantiertes Transkript der gesprochenen Worte im Video.",
     "ai": "Wenn du Rezepte oder einen Speiseplan anforderst, sendet die App Zutaten, Sprache und relevante Ernährungseinstellungen einschließlich Allergien an unsere API. Wenn du „Zutaten erkennen“ auswählst, wird das ausgewählte Foto zur Erkennung gesendet. Vor dem Start der Erkennung wird kein Foto gesendet.",
     "regionalTitle": "Regionale Empfehlungen",
     "regional": "Nur wenn du auf „In meiner Region empfehlen“ tippst, sendet PantryChef Titel, Zutaten, Anleitung und Foto des Rezepts sowie den Ländercode aus den Regionseinstellungen deines Geräts an den Server. Supabase speichert das Rezept und eine interne Konto-ID, damit ein Konto nicht mehrfach für dasselbe Gericht stimmen kann. Andere Nutzer in der Region sehen das Rezept erst, wenn mindestens zwei verschiedene Konten dafür gestimmt haben. Beim Löschen deines Kontos werden deine Stimmen entfernt.",

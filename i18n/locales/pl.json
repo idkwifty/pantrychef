@@ -98,7 +98,20 @@
   "recommendSuccess": "Dziękujemy! Przepis dodano do regionalnych rekomendacji.",
   "recommendDuplicate": "Ten przepis został już przez Ciebie polecony.",
   "regionalUnavailable": "Rekomendacje regionalne są chwilowo niedostępne.",
-  "regionUnavailable": "Nie można ustalić kraju urządzenia. Sprawdź region w ustawieniach systemu."
+  "regionUnavailable": "Nie można ustalić kraju urządzenia. Sprawdź region w ustawieniach systemu.",
+  "importTitle": "Importuj przepis z linku",
+  "importHint": "Wklej publiczny link. Jeśli platforma ukrywa tekst przepisu, dodaj podpis lub opis poniżej.",
+  "importUrlPlaceholder": "Link do przepisu lub posta",
+  "importCaptionPlaceholder": "Podpis lub tekst przepisu (opcjonalnie)",
+  "importButton": "Importuj przepis",
+  "importing": "Importowanie…",
+  "importUrlRequired": "Najpierw wklej link do strony.",
+  "importSuccess": "Przepis zaimportowano. Przed gotowaniem sprawdź ilości i kroki.",
+  "importNeedText": "Na stronie brakuje informacji o przepisie. Wklej podpis, składniki lub tekst przepisu.",
+  "importInvalidUrl": "Wpisz prawidłowy publiczny link HTTPS.",
+  "importError": "Nie udało się zaimportować strony. Sprawdź link i spróbuj ponownie.",
+  "importApproximate": "Niektóre ilości lub kroki są szacunkowe, bo nie podano ich w źródle.",
+  "importAllergyNote": "Sprawdź składniki i alergeny w oryginalnym źródle. Zaimportowany przepis może zawierać błędy."
     },
   "products": {
   "title": "Co masz w domu?",
@@ -114,7 +127,7 @@
     "onion": "cebula", "tomatoes": "pomidory", "cheese": "ser", "pasta": "makaron", "garlic": "czosnek"
   }
     },
-  "providers": { "ai":"Sztuczna inteligencja", "local":"Wbudowane przepisy" 
+  "providers": { "ai":"Sztuczna inteligencja", "local":"Wbudowane przepisy", "custom":"Zaimportowany przepis"
 },
 "block": {
   "allergen": "alergen",
@@ -176,6 +189,10 @@
     "localTitle": "Dane na urządzeniu",
     "local": "Produkty w spiżarni, preferencje żywieniowe (w tym alergie), ulubione kuchnie, poziom ostrości, ustawienia usług, wprowadzone klucze API i wybrany język są przechowywane w lokalnej pamięci aplikacji na tym urządzeniu. Nie są synchronizowane z kontem PantryChef. Wygenerowane wyniki są przechowywane tylko w pamięci i nie są zapisywane trwale. Użyj opcji „Usuń dane lokalne” w Ustawieniach, aby usunąć zapisane dane aplikacji.",
     "aiTitle": "Kiedy wysyłamy dane",
+    "importTitle": "Import przepisów",
+    "import": "Po wklejeniu linku serwer PantryChef otwiera publiczną stronę HTTPS i pobiera dostępny tekst przepisu oraz metadane. Tekst jest wysyłany do dostawcy AI, aby uporządkować składniki, ilości i kroki. Nie można importować prywatnych postów ani treści dostępnych tylko po zalogowaniu. Jeśli post nie zawiera tekstu przepisu, możesz wkleić podpis ręcznie. Zaimportowany przepis pozostaje w pamięci aplikacji, dopóki nie udostępnisz go w rekomendacjach regionalnych.",
+    "importPlatformsTitle": "Publiczne dane z mediów społecznościowych",
+    "importPlatforms": "W przypadku publicznych linków TikTok serwer może pobrać dane TikTok oEmbed, dla Instagrama i Facebooka publiczne dane Meta oEmbed, a dla YouTube metadane oEmbed. Platforma otrzymuje URL posta i może zwrócić tytuł lub podpis, ale nie gwarantuje transkrypcji wypowiedzi z filmu.",
     "ai": "Gdy prosisz o przepisy lub plan posiłków, aplikacja wysyła do naszego API produkty, wybrany język i potrzebne preferencje żywieniowe, w tym alergie. Po wybraniu opcji rozpoznawania produktów zdjęcie jest wysyłane do analizy. Zdjęcie nie jest wysyłane przed rozpoczęciem rozpoznawania.",
     "regionalTitle": "Rekomendacje regionalne",
     "regional": "Tylko po naciśnięciu „Poleć w moim regionie” PantryChef wysyła na serwer tytuł, składniki, instrukcje i zdjęcie przepisu oraz kod kraju z ustawień regionalnych urządzenia. Supabase zapisuje przepis i wewnętrzny identyfikator konta, aby jedno konto nie mogło ponownie głosować na to samo danie. Przepis pojawi się innym użytkownikom regionu po głosach co najmniej dwóch różnych kont. Usunięcie konta usuwa jego głosy.",
