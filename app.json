@@ -4,6 +4,11 @@
     "slug": "idkwifty",
     "scheme": "pantrychef",
     "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F1E2C6"
+    },
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -43,15 +48,6 @@
         {
           "photosPermission": "PantryChef uses selected photos to identify ingredients in your fridge.",
           "cameraPermission": "PantryChef uses the camera to scan your fridge and identify ingredients."
-        }
-      ],
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#F1E2C6"
         }
       ],
       "expo-localization",
