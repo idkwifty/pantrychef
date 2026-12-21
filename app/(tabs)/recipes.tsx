@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { ActionButton, Screen, Subtitle, Title } from "../../src/components";
+import { CookingLoader } from "../../src/components/organisms/CookingLoader";
 import { scoreRecipes } from "../../src/providers";
 import { generateRecipes, importRecipeFromUrl } from "../../src/lib/openai";
 import { getRegionalRecipes, recommendRecipe, type RegionalRecipe } from "../../src/lib/regionalRecipes";
@@ -19,6 +20,10 @@ export default function RecipesScreen() {
   const lastErrors = useAppStore((s) => s.lastErrors);
   const setResults = useAppStore((s) => s.setResults);
   const [loading, setLoading] = useState(false);
+  // Анимация «нарезки» показывается вместо списка, пока AI подбирает рецепты, и доигрывает финал после ответа.
+  // Результаты сохраняются в стор сразу (не теряются при уходе с экрана), список открывается после финала.
+  const [cooking, setCooking] = useState(false);
+  const [answered, setAnswered] = useState(false);
   const [regionalRecipes, setRegionalRecipes] = useState<RegionalRecipe[]>([]);
   const [regionalMessage, setRegionalMessage] = useState("");
   const [votingId, setVotingId] = useState("");
@@ -42,12 +47,16 @@ export default function RecipesScreen() {
   async function runSearch() {
     if (!pantry.length) return;
     setLoading(true);
+    setAnswered(false);
+    setCooking(true);
     try {
       const names = pantry.map((item) => item.name);
       const recipes = await generateRecipes({ pantry: names, prefs: preferences, lang: i18n.language });
       setResults(scoreRecipes(recipes, names, preferences), []);
+      setAnswered(true); // финал анимации, затем список
     } catch (error) {
       setResults([], [error instanceof Error ? error.message : t("errors.generic")]);
+      setCooking(false); // при ошибке без «Ready!» — сразу текст ошибки
     } finally { setLoading(false); }
   }
 
@@ -107,9 +116,14 @@ export default function RecipesScreen() {
       <Title>{t("recipes.title")}</Title>
       <Subtitle>{t("recipes.subtitle")}</Subtitle>
       <View style={{ height: space.md }} />
-      <ActionButton label={t("recipes.refresh")} loadingLabel={t("recipes.searching")} loading={loading} onPress={runSearch} disabled={pantry.length === 0} />
+      <ActionButton label={t("recipes.refresh")} loadingLabel={t("recipes.searching")} loading={loading || cooking} onPress={runSearch} disabled={pantry.length === 0} />
       {pantry.length === 0 && <Text style={styles.warn}>{t("recipes.addFirst")}</Text>}
       {lastErrors.map((err) => <Text key={err} style={styles.warn}>{err}</Text>)}
+      {cooking ? (
+        <View style={styles.loader}>
+          <CookingLoader done={answered} onFinished={() => setCooking(false)} />
+        </View>
+      ) : (
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 48 }}>
         <View style={styles.importPanel}>
           <Text style={styles.sectionTitle}>{t("recipes.importTitle")}</Text>
@@ -128,12 +142,14 @@ export default function RecipesScreen() {
         {lastResults.map((recipe) => recipeCard(recipe, true))}
         {!loading && lastResults.length === 0 && pantry.length > 0 && <Text style={styles.empty}>{t("recipes.empty")}</Text>}
       </ScrollView>
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   warn: { color: colors.terracotta, marginTop: 10 },
+  loader: { flex: 1, alignItems: "center", justifyContent: "center", paddingBottom: 48 },
   empty: { color: colors.muted, marginTop: 20, textAlign: "center" },
   importPanel: { padding: 14, marginBottom: 16, backgroundColor: colors.bgAlt, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line },
   regionalIntro: { marginTop: space.lg, marginBottom: 8 },

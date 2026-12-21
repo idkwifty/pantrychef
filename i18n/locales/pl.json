@@ -217,5 +217,6 @@
   },
   "recipe": {"headerTitle": "Przepis", "notFound": "Nie znaleziono przepisu. Wróć do listy i odśwież propozycje.", "minutes": "{{n}} min", "have": "Masz: {{list}}", "missing": "Brakuje: {{list}}", "ingredients": "Składniki", "howTo": "Jak przygotować", "source": "Źródło: {{url}}"},
   "scan": {"title": "Zdjęcie lodówki", "subtitle": "Zrób zdjęcie lodówki lub wybierz je z galerii. OpenAI rozpozna produkty, a Ty dodasz je do lodówki.", "takePhoto": "Zrób zdjęcie", "pickFromGallery": "Wybierz z galerii", "recognize": "Rozpoznaj produkty", "recognizing": "Rozpoznajemy...", "addAll": "Dodaj wszystko do lodówki", "noPermission": "Brak dostępu do aparatu lub galerii.", "nothingFound": "Na zdjęciu nic nie rozpoznano. Dodaj produkty ręcznie.", "failed": "Nie udało się przetworzyć zdjęcia"},
-  "privacyHeader": "Prywatność i dane"
+  "privacyHeader": "Prywatność i dane",
+  "loader": {"chopping": "Kroimy pomysły…", "ready": "Gotowe!"}
 }

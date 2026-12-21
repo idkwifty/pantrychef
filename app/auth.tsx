@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { router, Redirect } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Screen, Title } from "../src/components";
+import { Screen, Title, Logo } from "../src/components";
 import { useAuth } from "../src/auth/AuthProvider";
 import { isSupabaseConfigured, supabase } from "../src/auth/supabase";
 import { colors, radius, space } from "../src/theme";
@@ -64,7 +64,7 @@ export default function AuthScreen() {
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.container}>
         <View style={styles.brand}>
-          <Text style={styles.emoji}>🥗</Text>
+          <View style={styles.logo}><Logo size={72} label="" /></View>
           <Title>PantryChef</Title>
           <Text style={styles.subtitle}>{t("auth.subtitle")}</Text>
         </View>
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg },
   container: { flex: 1, justifyContent: "center", paddingBottom: space.xl },
   brand: { alignItems: "center", marginBottom: space.xl },
-  emoji: { fontSize: 44, marginBottom: space.sm },
+  logo: { marginBottom: 12 },
   subtitle: { color: colors.muted, marginTop: space.sm, textAlign: "center" },
   label: { color: colors.ink, fontWeight: "700", marginBottom: 6, marginTop: space.md },
   input: { backgroundColor: colors.cream, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16, color: colors.ink },
