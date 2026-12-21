@@ -1,4 +1,3 @@
-import { getLocales } from "expo-localization";
 import { Platform } from "react-native";
 import { supabase } from "../auth/supabase";
 import type { NormalizedRecipe } from "../types";
@@ -8,16 +7,12 @@ const API_URL = OPENAI_API_URL.replace(/\/openai\/?$/, "/regional-recipes");
 
 export type RegionalRecipe = NormalizedRecipe & { votes: number };
 
-export function getDeviceRegion() {
-  return getLocales()[0]?.regionCode?.toUpperCase() ?? "";
-}
-
-async function request(body: unknown, method: "GET" | "POST") {
+async function request(body: unknown, method: "GET" | "POST", regionCode: string) {
   if (!API_URL || API_URL === OPENAI_API_URL) throw new Error("regional_recommendations_not_configured");
   const { data: { session }, error } = await supabase.auth.getSession();
   if (error || !session) throw new Error("unauthorized");
 
-  const response = await fetch(method === "GET" ? `${API_URL}?region=${encodeURIComponent(getDeviceRegion())}` : API_URL, {
+  const response = await fetch(method === "GET" ? `${API_URL}?region=${encodeURIComponent(regionCode)}` : API_URL, {
     method,
     headers: {
       Accept: "application/json",
@@ -31,10 +26,9 @@ async function request(body: unknown, method: "GET" | "POST") {
   return data;
 }
 
-export async function getRegionalRecipes(): Promise<RegionalRecipe[]> {
-  const region = getDeviceRegion();
-  if (!/^[A-Z]{2}$/.test(region)) return [];
-  const data = await request(undefined, "GET");
+export async function getRegionalRecipes(regionCode: string): Promise<RegionalRecipe[]> {
+  if (!/^[A-Z]{2}$/.test(regionCode)) return [];
+  const data = await request(undefined, "GET", regionCode);
   if (!Array.isArray(data.recipes)) return [];
   return data.recipes.flatMap((row: any, index: number) => {
     const value = row?.recipe;
@@ -53,8 +47,7 @@ export async function getRegionalRecipes(): Promise<RegionalRecipe[]> {
   });
 }
 
-export async function recommendRecipe(recipe: NormalizedRecipe) {
-  const region = getDeviceRegion();
-  if (!/^[A-Z]{2}$/.test(region)) throw new Error("region_unavailable");
-  return request({ region, recipe }, "POST");
+export async function recommendRecipe(recipe: NormalizedRecipe, regionCode: string) {
+  if (!/^[A-Z]{2}$/.test(regionCode)) throw new Error("region_unavailable");
+  return request({ region: regionCode, recipe }, "POST", regionCode);
 }

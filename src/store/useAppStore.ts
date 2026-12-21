@@ -3,15 +3,18 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { ApiKeys, PantryItem, Preferences, ProviderFlags, ScoredRecipe } from "../types";
 import { defaultApiKeys, defaultPreferences, defaultProviderFlags } from "../types";
+import { getDefaultRegionCode } from "../lib/region";
 
 type AppState = {
   preferences: Preferences;
+  regionCode: string;
   pantry: PantryItem[];
   apiKeys: ApiKeys;
   providers: ProviderFlags;
   lastResults: ScoredRecipe[];
   lastErrors: string[];
   setPreferences: (patch: Partial<Preferences>) => void;
+  setRegionCode: (regionCode: string) => void;
   completeOnboarding: (prefs: Preferences) => void;
   addIngredient: (name: string, source: PantryItem["source"]) => void;
   addMany: (names: string[], source: PantryItem["source"]) => void;
@@ -32,6 +35,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       preferences: defaultPreferences(),
+      regionCode: getDefaultRegionCode(),
       pantry: [],
       apiKeys: defaultApiKeys(),
       providers: defaultProviderFlags(),
@@ -39,6 +43,7 @@ export const useAppStore = create<AppState>()(
       lastErrors: [],
       setPreferences: (patch) =>
         set({ preferences: { ...get().preferences, ...patch } }),
+      setRegionCode: (regionCode) => set({ regionCode }),
       completeOnboarding: (prefs) => set({ preferences: { ...prefs, onboarded: true } }),
       addIngredient: (name, source) => {
         const trimmed = name.trim();
@@ -60,6 +65,7 @@ export const useAppStore = create<AppState>()(
       resetOnboarding: () => set({ preferences: defaultPreferences() }),
       clearLocalData: () => set({
         preferences: defaultPreferences(),
+        regionCode: getDefaultRegionCode(),
         pantry: [],
         apiKeys: defaultApiKeys(),
         providers: defaultProviderFlags(),
@@ -72,6 +78,7 @@ export const useAppStore = create<AppState>()(
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({
         preferences: state.preferences,
+        regionCode: state.regionCode,
         pantry: state.pantry,
         apiKeys: state.apiKeys,
         providers: state.providers,

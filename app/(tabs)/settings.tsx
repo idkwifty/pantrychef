@@ -1,4 +1,5 @@
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useMemo, useState } from "react";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { GhostButton, Screen, Title } from "../../src/components";
@@ -7,12 +8,23 @@ import { colors, radius, space } from "../../src/theme";
 import { clearSavedLanguage, LANGUAGES, setLanguage } from "../../i18n";
 import { supabase } from "../../src/auth/supabase";
 import { deleteCurrentAccount } from "../../src/auth/deleteAccount";
+import { getRegionName, SUPPORTED_REGION_CODES } from "../../src/lib/region";
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const resetOnboarding = useAppStore((s) => s.resetOnboarding);
   const clearLocalData = useAppStore((s) => s.clearLocalData);
   const preferences = useAppStore((s) => s.preferences);
+  const regionCode = useAppStore((s) => s.regionCode);
+  const setRegionCode = useAppStore((s) => s.setRegionCode);
+  const [regionQuery, setRegionQuery] = useState("");
+  const matchingRegions = useMemo(() => {
+    const query = regionQuery.trim().toLocaleLowerCase(i18n.language);
+    if (!query) return [];
+    return SUPPORTED_REGION_CODES.map((code) => ({ code, name: getRegionName(code, i18n.language) }))
+      .filter(({ code, name }) => name.toLocaleLowerCase(i18n.language).includes(query) || code.toLowerCase().includes(query))
+      .slice(0, 8);
+  }, [i18n.language, regionQuery]);
 
   async function signOut() {
     const { error } = await supabase.auth.signOut();
@@ -88,6 +100,29 @@ export default function SettingsScreen() {
           );
         })}
 
+        <Text style={styles.section}>{t("settings.regionTitle")}</Text>
+        <Text style={styles.body}>{t("settings.regionHint")}</Text>
+        <View style={[styles.langRow, styles.regionSelected]}>
+          <Text style={styles.rowTitle}>{regionCode ? getRegionName(regionCode, i18n.language) : t("settings.regionNotSet")}</Text>
+          {regionCode ? <Text style={{ color: colors.olive, fontWeight: "800" }}>{regionCode}</Text> : null}
+        </View>
+        <TextInput
+          value={regionQuery}
+          onChangeText={setRegionQuery}
+          placeholder={t("settings.regionSearch")}
+          placeholderTextColor={colors.muted}
+          autoCapitalize="words"
+          autoCorrect={false}
+          accessibilityLabel={t("settings.regionSearch")}
+          style={styles.regionInput}
+        />
+        {matchingRegions.map(({ code, name }) => (
+          <Pressable key={code} onPress={() => { setRegionCode(code); setRegionQuery(""); }} style={styles.langRow}>
+            <Text style={styles.rowTitle}>{name}</Text>
+            <Text style={{ color: colors.muted }}>{code}</Text>
+          </Pressable>
+        ))}
+
         <Text style={styles.section}>{t("settings.profile")}</Text>
         <Text style={styles.body}>
           {t("settings.profileSummary", {
@@ -149,6 +184,17 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   langRowActive: { borderColor: colors.olive, borderWidth: 2 },
+  regionSelected: { borderColor: colors.olive, borderWidth: 1.5, marginBottom: 8 },
+  regionInput: {
+    backgroundColor: colors.cream,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: radius.md,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+    color: colors.ink,
+    marginBottom: 8,
+  },
   actionRow: {
     flexDirection: "row",
     alignItems: "center",

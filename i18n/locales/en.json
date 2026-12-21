@@ -91,7 +91,7 @@
   "missingList": "Also needed: {{list}}",
   "empty": "Tap “Refresh suggestions” to find dishes.",
   "regionalTitle": "Popular in your region",
-  "regionalHint": "Your region comes from your device country setting. Tap to share a generated recipe; recommendations appear after two different people vote for it.",
+  "regionalHint": "This country is separate from the app language. Change it in Settings. Recommendations appear after two different people vote for a dish.",
   "regionalVotes": "Chosen by {{n}} people",
   "recommend": "Recommend in my region",
   "recommending": "Sending…",
@@ -100,7 +100,7 @@
   "regionalUnavailable": "Regional recommendations are temporarily unavailable.",
   "regionUnavailable": "Could not detect your device country. Check the region in your system settings.",
   "importTitle": "Import a recipe by link",
-  "importHint": "Paste a public link. If the social platform hides the recipe text, add the caption or description below.",
+  "importHint": "Paste a public link. For YouTube Shorts, add the description or transcript; for social posts, add the caption or recipe text.",
   "importUrlPlaceholder": "Recipe or post link",
   "importCaptionPlaceholder": "Caption or recipe text (optional)",
   "importButton": "Import recipe",
@@ -111,7 +111,8 @@
   "importInvalidUrl": "Enter a valid public HTTPS link.",
   "importError": "Could not import that page. Check the link and try again.",
   "importApproximate": "Some amounts or steps are estimates because the source did not provide them.",
-  "importAllergyNote": "Check ingredients and allergens in the original source. Imported recipes may contain errors."
+  "importAllergyNote": "Check ingredients and allergens in the original source. Imported recipes may contain errors.",
+  "importVideoNeedText": "YouTube did not provide the ingredients from this video. Paste its description, transcript, or recipe text and try again."
   },
   "products": {
   "title": "What's at home?",
@@ -148,6 +149,10 @@
   },
   "settings": {
     "language": "Language",
+    "regionNotSet": "No country selected",
+    "regionSearch": "Search for a country",
+    "regionHint": "Your country is separate from the app language. Choose where you currently live.",
+    "regionTitle": "Country for regional recommendations",
     "sources": "Recipe sources",
     "sourcesHint": "Enable any APIs. Built-in recipes and TheMealDB work without keys.",
     "needsKey": "API key required",
@@ -197,7 +202,7 @@
     "importPlatformsTitle": "Public social post data",
     "importPlatforms": "For public TikTok links, the server may request TikTok oEmbed data; for Instagram and Facebook it may request public Meta oEmbed data; for YouTube it may request oEmbed metadata. The platform receives the post URL and may return a title or caption, but not a guaranteed transcript of speech in the video.",
     "regionalTitle": "Regional recommendations",
-    "regional": "Only when you tap “Recommend in my region”, PantryChef sends the recipe title, ingredients, instructions and photo, together with the country code from your device region settings. Supabase stores the recipe and an internal account ID to prevent repeat votes from one account. A recipe is shown to others in that region only after at least two different accounts vote for it. Deleting your account removes its votes.",
+    "regional": "Only when you tap “Recommend in my region”, PantryChef sends the recipe title, ingredients, instructions and photo, together with the country you selected, to the server. Supabase stores the recipe and an internal account ID to prevent repeat votes from one account. A recipe is shown to others in that country only after at least two different accounts vote for it. Deleting your account removes its votes.",
     "sharingTitle": "Service providers",
     "sharing": "Our API runs on Vercel and forwards AI requests to OpenAI, either directly or through Vercel AI Gateway, depending on server configuration. Vercel processes the request IP address and technical metadata to host and secure the service. TheMealDB receives only an English dish name to find a matching recipe photo; it does not receive your photo, pantry, or preferences. Upstash Redis receives a one-way hash of the request IP address to enforce rate limits; it does not receive your photo, pantry, or preferences. We do not sell personal data or use advertising trackers.",
     "retentionTitle": "Retention and deletion",

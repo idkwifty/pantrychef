@@ -175,7 +175,8 @@ async function fetchPage(url: URL, address: string, family: number) {
 
 async function loadPublicPage(value: string) {
   const start = await safePageUrl(value);
-  const socialContent = await loadSocialEmbed(start.url).catch(() => "");
+  const socialEmbed: { content: string; image?: string } = await loadSocialEmbed(start.url)
+    .catch((): { content: string; image?: string } => ({ content: "" }));
   let url = value;
   for (let redirects = 0; redirects <= 3; redirects += 1) {
     let safe: Awaited<ReturnType<typeof safePageUrl>>;
@@ -184,7 +185,7 @@ async function loadPublicPage(value: string) {
       safe = await safePageUrl(url);
       response = await fetchPage(safe.url, safe.address, safe.family);
     } catch (error) {
-      if (socialContent) return { url: start.url.toString(), html: "", socialContent };
+      if (socialEmbed.content) return { url: start.url.toString(), html: "", socialContent: socialEmbed.content, socialImage: socialEmbed.image };
       throw error;
     }
     if ([301, 302, 303, 307, 308].includes(response.status) && response.location) {
@@ -193,14 +194,14 @@ async function loadPublicPage(value: string) {
       continue;
     }
     if (response.status < 200 || response.status >= 300) {
-      if (socialContent) return { url: start.url.toString(), html: "", socialContent };
+      if (socialEmbed.content) return { url: start.url.toString(), html: "", socialContent: socialEmbed.content, socialImage: socialEmbed.image };
       throw new Error("import_page_unavailable");
     }
     if (!response.contentType.includes("text/html") && !response.contentType.includes("application/xhtml+xml")) {
-      if (socialContent) return { url: start.url.toString(), html: "", socialContent };
+      if (socialEmbed.content) return { url: start.url.toString(), html: "", socialContent: socialEmbed.content, socialImage: socialEmbed.image };
       throw new Error("import_page_unavailable");
     }
-    return { url: safe.url.toString(), html: response.body, socialContent };
+    return { url: safe.url.toString(), html: response.body, socialContent: socialEmbed.content, socialImage: socialEmbed.image };
   }
   throw new Error("import_redirect_limit");
 }
@@ -227,17 +228,21 @@ async function loadSocialEmbed(sourceUrl: URL) {
     endpoint.searchParams.set("url", sourceUrl.toString());
     endpoint.searchParams.set("format", "json");
   }
-  if (!endpoint) return "";
+  if (!endpoint) return { content: "" };
 
   const safe = await safePageUrl(endpoint.toString());
   const response = await fetchPage(safe.url, safe.address, safe.family);
-  if (response.status < 200 || response.status >= 300 || response.body.length > 200_000) return "";
+  if (response.status < 200 || response.status >= 300 || response.body.length > 200_000) return { content: "" };
   let payload: any;
-  try { payload = JSON.parse(response.body); } catch { return ""; }
-  return [
+  try { payload = JSON.parse(response.body); } catch { return { content: "" }; }
+  const content = [
     typeof payload.title === "string" ? `Platform title: ${payload.title}` : "",
     typeof payload.html === "string" ? `Public embed content: ${payload.html}` : "",
   ].filter(Boolean).join("\n").slice(0, 10_000);
+  const image = typeof payload.thumbnail_url === "string" && payload.thumbnail_url.startsWith("https://")
+    ? payload.thumbnail_url.slice(0, 1000)
+    : undefined;
+  return { content, image };
 }
 
 function decodeHtml(value: string) {
@@ -405,7 +410,7 @@ export default async function handler(req: any, res: any) {
       }
       const lang = LANGS[body.lang] ?? "English";
       const caption = typeof body.caption === "string" ? body.caption.trim().slice(0, 12_000) : "";
-      let page: { url: string; html: string; socialContent: string };
+      let page: { url: string; html: string; socialContent: string; socialImage?: string };
       try {
         page = await loadPublicPage(body.url.trim());
       } catch (error) {
@@ -462,7 +467,7 @@ export default async function handler(req: any, res: any) {
         return res.status(422).json({ error: "recipe_content_unavailable" });
       }
       const imageSearchTerm = typeof data.imageSearchTerm === "string" ? data.imageSearchTerm.slice(0, 100) : data.title;
-      const image = extracted.image || await findMealImage(imageSearchTerm);
+      const image = extracted.image || page.socialImage || await findMealImage(imageSearchTerm);
       return res.status(200).json({
         recipe: {
           title: data.title.slice(0, 120),

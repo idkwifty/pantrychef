@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { ActionButton, Screen, Subtitle, Title } from "../../src/components";
 import { scoreRecipes } from "../../src/providers";
 import { generateRecipes, importRecipeFromUrl } from "../../src/lib/openai";
-import { getDeviceRegion, getRegionalRecipes, recommendRecipe, type RegionalRecipe } from "../../src/lib/regionalRecipes";
+import { getRegionalRecipes, recommendRecipe, type RegionalRecipe } from "../../src/lib/regionalRecipes";
+import { getRegionName } from "../../src/lib/region";
 import { useAppStore } from "../../src/store/useAppStore";
 import { colors, radius, space } from "../../src/theme";
 
@@ -13,6 +14,7 @@ export default function RecipesScreen() {
   const { t, i18n } = useTranslation();
   const pantry = useAppStore((s) => s.pantry);
   const preferences = useAppStore((s) => s.preferences);
+  const regionCode = useAppStore((s) => s.regionCode);
   const lastResults = useAppStore((s) => s.lastResults);
   const lastErrors = useAppStore((s) => s.lastErrors);
   const setResults = useAppStore((s) => s.setResults);
@@ -27,10 +29,10 @@ export default function RecipesScreen() {
 
   useEffect(() => {
     let active = true;
-    getRegionalRecipes().then((items) => { if (active) setRegionalRecipes(items); })
+    getRegionalRecipes(regionCode).then((items) => { if (active) setRegionalRecipes(items); })
       .catch(() => { if (active) setRegionalMessage(t("recipes.regionalUnavailable")); });
     return () => { active = false; };
-  }, [t]);
+  }, [regionCode, t]);
 
   const safeRegionalRecipes = useMemo(
     () => scoreRecipes(regionalRecipes, pantry.map((item) => item.name), preferences),
@@ -62,7 +64,10 @@ export default function RecipesScreen() {
     } catch (error) {
       const message = error instanceof Error ? error.message : "";
       const code = message.slice(message.lastIndexOf(":") + 1).trim();
-      if (code === "recipe_content_unavailable") setImportMessage(t("recipes.importNeedText"));
+      if (code === "recipe_content_unavailable") {
+        const isYouTube = /(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(new URL(importUrl.trim()).hostname);
+        setImportMessage(t(isYouTube ? "recipes.importVideoNeedText" : "recipes.importNeedText"));
+      }
       else if (code === "invalid_import_url") setImportMessage(t("recipes.importInvalidUrl"));
       else setImportMessage(t("recipes.importError"));
     } finally { setImporting(false); }
@@ -72,9 +77,9 @@ export default function RecipesScreen() {
     setVotingId(recipe.id);
     setRegionalMessage("");
     try {
-      const result = await recommendRecipe(recipe);
+      const result = await recommendRecipe(recipe, regionCode);
       setRegionalMessage(result.recorded ? t("recipes.recommendSuccess") : t("recipes.recommendDuplicate"));
-      setRegionalRecipes(await getRegionalRecipes());
+      setRegionalRecipes(await getRegionalRecipes(regionCode));
     } catch (error) {
       const key = error instanceof Error ? error.message : "regional_recommendations_unavailable";
       setRegionalMessage(key === "region_unavailable" ? t("recipes.regionUnavailable") : t("recipes.regionalUnavailable"));
@@ -92,7 +97,7 @@ export default function RecipesScreen() {
             {recipe.missing.length > 0 && recipe.missing.length <= 4 && <Text style={styles.missing}>{t("recipes.missingList", { list: recipe.missing.join(", ") })}</Text>}
           </View>
         </Pressable>
-        {showVote && <ActionButton label={t("recipes.recommendButton")} loadingLabel={t("recipes.recommending")} loading={votingId === recipe.id} disabled={!!votingId} onPress={() => recommend(recipe)} />}
+        {showVote && <ActionButton label={t("recipes.recommend")} loadingLabel={t("recipes.recommending")} loading={votingId === recipe.id} disabled={!!votingId} onPress={() => recommend(recipe)} />}
       </View>
     );
   }
@@ -115,7 +120,7 @@ export default function RecipesScreen() {
           {importMessage ? <Text style={styles.message}>{importMessage}</Text> : null}
         </View>
         <View style={styles.regionalIntro}>
-          <Text style={styles.sectionTitle}>{t("recipes.regionalTitle")}{getDeviceRegion() ? ` · ${getDeviceRegion()}` : ""}</Text>
+          <Text style={styles.sectionTitle}>{t("recipes.regionalTitle")}{regionCode ? ` · ${getRegionName(regionCode, i18n.language)}` : ""}</Text>
           <Text style={styles.hint}>{t("recipes.regionalHint")}</Text>
         </View>
         {regionalMessage ? <Text style={styles.message}>{regionalMessage}</Text> : null}

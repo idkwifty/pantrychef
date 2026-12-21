@@ -91,7 +91,7 @@
   "missingList": "Jeszcze: {{list}}",
   "empty": "Naciśnij „Odśwież propozycje”, aby znaleźć dania.",
   "regionalTitle": "Popularne w Twoim regionie",
-  "regionalHint": "Region jest określany na podstawie ustawienia kraju na urządzeniu. Udostępnij wygenerowany przepis; rekomendacje pojawią się po głosach dwóch różnych osób.",
+  "regionalHint": "Kraj jest niezależny od języka aplikacji. Zmień go w ustawieniach. Rekomendacje pojawią się po głosach dwóch różnych osób.",
   "regionalVotes": "Wybrane przez {{n}} osób",
   "recommend": "Poleć w moim regionie",
   "recommending": "Wysyłanie…",
@@ -100,7 +100,7 @@
   "regionalUnavailable": "Rekomendacje regionalne są chwilowo niedostępne.",
   "regionUnavailable": "Nie można ustalić kraju urządzenia. Sprawdź region w ustawieniach systemu.",
   "importTitle": "Importuj przepis z linku",
-  "importHint": "Wklej publiczny link. Jeśli platforma ukrywa tekst przepisu, dodaj podpis lub opis poniżej.",
+  "importHint": "Wklej publiczny link. W przypadku YouTube Shorts dodaj opis lub napisy, a przy postach społecznościowych tekst przepisu.",
   "importUrlPlaceholder": "Link do przepisu lub posta",
   "importCaptionPlaceholder": "Podpis lub tekst przepisu (opcjonalnie)",
   "importButton": "Importuj przepis",
@@ -111,7 +111,8 @@
   "importInvalidUrl": "Wpisz prawidłowy publiczny link HTTPS.",
   "importError": "Nie udało się zaimportować strony. Sprawdź link i spróbuj ponownie.",
   "importApproximate": "Niektóre ilości lub kroki są szacunkowe, bo nie podano ich w źródle.",
-  "importAllergyNote": "Sprawdź składniki i alergeny w oryginalnym źródle. Zaimportowany przepis może zawierać błędy."
+  "importAllergyNote": "Sprawdź składniki i alergeny w oryginalnym źródle. Zaimportowany przepis może zawierać błędy.",
+  "importVideoNeedText": "YouTube nie udostępnił składników z tego filmu. Wklej opis, napisy lub tekst przepisu i spróbuj ponownie."
     },
   "products": {
   "title": "Co masz w domu?",
@@ -145,6 +146,10 @@
   },
   "settings": {
     "language": "Język",
+    "regionNotSet": "Nie wybrano kraju",
+    "regionSearch": "Wyszukaj kraj",
+    "regionHint": "Kraj jest niezależny od języka aplikacji. Wybierz kraj, w którym teraz mieszkasz.",
+    "regionTitle": "Kraj dla rekomendacji regionalnych",
     "sources": "Źródła przepisów",
     "sourcesHint": "Włączaj dowolne API. Bez kluczy działają wbudowane przepisy i TheMealDB.",
     "needsKey": "Wymagany klucz API",
@@ -195,7 +200,7 @@
     "importPlatforms": "W przypadku publicznych linków TikTok serwer może pobrać dane TikTok oEmbed, dla Instagrama i Facebooka publiczne dane Meta oEmbed, a dla YouTube metadane oEmbed. Platforma otrzymuje URL posta i może zwrócić tytuł lub podpis, ale nie gwarantuje transkrypcji wypowiedzi z filmu.",
     "ai": "Gdy prosisz o przepisy lub plan posiłków, aplikacja wysyła do naszego API produkty, wybrany język i potrzebne preferencje żywieniowe, w tym alergie. Po wybraniu opcji rozpoznawania produktów zdjęcie jest wysyłane do analizy. Zdjęcie nie jest wysyłane przed rozpoczęciem rozpoznawania.",
     "regionalTitle": "Rekomendacje regionalne",
-    "regional": "Tylko po naciśnięciu „Poleć w moim regionie” PantryChef wysyła na serwer tytuł, składniki, instrukcje i zdjęcie przepisu oraz kod kraju z ustawień regionalnych urządzenia. Supabase zapisuje przepis i wewnętrzny identyfikator konta, aby jedno konto nie mogło ponownie głosować na to samo danie. Przepis pojawi się innym użytkownikom regionu po głosach co najmniej dwóch różnych kont. Usunięcie konta usuwa jego głosy.",
+    "regional": "Tylko po naciśnięciu „Poleć w moim regionie” PantryChef wysyła na serwer tytuł, składniki, instrukcje i zdjęcie przepisu oraz wybrany kraj. Supabase zapisuje przepis i wewnętrzny identyfikator konta, aby jedno konto nie mogło ponownie głosować na to samo danie. Przepis pojawi się innym użytkownikom w tym kraju po głosach co najmniej dwóch różnych kont. Usunięcie konta usuwa jego głosy.",
     "sharingTitle": "Dostawcy usług",
     "sharing": "Nasze API działa w Vercel i przekazuje żądania AI do OpenAI bezpośrednio lub przez Vercel AI Gateway, zależnie od konfiguracji serwera. Vercel przetwarza adres IP żądania i metadane techniczne w celu hostowania i zabezpieczania usługi. TheMealDB otrzymuje tylko angielską nazwę dania, aby znaleźć pasujące zdjęcie; nie otrzymuje zdjęcia użytkownika, produktów ze spiżarni ani preferencji. Upstash Redis otrzymuje jednokierunkowy skrót adresu IP do ograniczania liczby żądań; zdjęcia, produkty i preferencje nie są tam wysyłane. Nie sprzedajemy danych osobowych ani nie używamy trackerów reklamowych.",
     "retentionTitle": "Przechowywanie i usuwanie",
